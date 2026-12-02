@@ -3,18 +3,19 @@
  (user)? @constant)
 
 ; Hint level tags
+; NOTE: (slugbyte) TODO, NOTE and DEBUG moved to hint (were info/info/error)
 ((tag (name) @hint)
- (#any-of? @hint "HINT" "MARK" "PASSED" "STUB" "MOCK" "TIP"))
+ (#any-of? @hint "HINT" "MARK" "PASSED" "STUB" "MOCK" "TIP" "TODO" "NOTE" "DEBUG"))
 
 ("text" @hint
- (#any-of? @hint "HINT" "MARK" "PASSED" "STUB" "MOCK" "TIP"))
+ (#any-of? @hint "HINT" "MARK" "PASSED" "STUB" "MOCK" "TIP" "TODO" "NOTE" "DEBUG"))
 
 ; Info level tags
 ((tag (name) @info)
- (#any-of? @info "INFO" "NOTE" "TODO" "TO-DO" "PERF" "OPTIMIZE" "PERFORMANCE" "QUESTION" "ASK" "REVIEW" "PR" "CR"))
+ (#any-of? @info "INFO" "TO-DO" "PERF" "OPTIMIZE" "PERFORMANCE" "QUESTION" "ASK" "REVIEW" "PR" "CR"))
 
 ("text" @info
- (#any-of? @info "INFO" "NOTE" "TODO" "TO-DO" "PERF" "OPTIMIZE" "PERFORMANCE" "QUESTION" "ASK" "REVIEW" "PR" "CR"))
+ (#any-of? @info "INFO" "TO-DO" "PERF" "OPTIMIZE" "PERFORMANCE" "QUESTION" "ASK" "REVIEW" "PR" "CR"))
 
 ; Warning level tags
 ((tag (name) @warning)
@@ -25,10 +26,10 @@
 
 ; Error level tags
 ((tag (name) @error)
- (#any-of? @error "BUG" "FIXME" "ISSUE" "XXX" "FIX" "SAFETY" "FIXIT" "FAILED" "DEBUG" "INVARIANT" "COMPLIANCE" "PANIC" "SECURITY"))
+ (#any-of? @error "BUG" "FIXME" "ISSUE" "XXX" "FIX" "SAFETY" "FIXIT" "FAILED" "INVARIANT" "COMPLIANCE" "PANIC" "SECURITY"))
 
 ("text" @error
- (#any-of? @error "BUG" "FIXME" "ISSUE" "XXX" "FIX" "SAFETY" "FIXIT" "FAILED" "DEBUG" "INVARIANT" "COMPLIANCE" "PANIC" "SECURITY"))
+ (#any-of? @error "BUG" "FIXME" "ISSUE" "XXX" "FIX" "SAFETY" "FIXIT" "FAILED" "INVARIANT" "COMPLIANCE" "PANIC" "SECURITY"))
 
 ; Issue number (#123)
 ("text" @constant.numeric

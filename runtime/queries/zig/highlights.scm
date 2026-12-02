@@ -91,8 +91,9 @@
 
 (builtin_identifier) @function.builtin
 
+; NOTE: (slugbyte) function.call lets themes style calls apart from declarations
 (call_expression
-  function: (identifier) @function)
+  function: (identifier) @function.call)
 
 (call_expression
   function: (field_expression
