@@ -10,21 +10,27 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
         "j" | "down" => move_visual_line_down,
         "k" | "up" => move_visual_line_up,
         "l" | "right" => move_char_right,
+        // NOTE: (slugbyte) H / L extend to line begin / end (workman Y / O)
+        "H" => extend_to_first_nonwhitespace,
+        "L" => extend_to_line_end,
 
         "t" => find_till_char,
         "f" => find_next_char,
         "T" => till_prev_char,
         "F" => find_prev_char,
         "r" => replace,
-        "R" => replace_with_yanked,
-        "A-." =>  repeat_last_motion,
+        // NOTE: (slugbyte) R is hover (replace_with_yanked is unbound, Y r replaces from clipboard)
+        "R" => hover,
+        // NOTE: (slugbyte) , repeats the last motion (esc keeps the primary selection now)
+        "," | "A-." =>  repeat_last_motion,
 
-        "~" => switch_case,
+        "~" | "'" => switch_case,
         "`" => switch_to_lowercase,
         "A-`" => switch_to_uppercase,
 
-        "home" => goto_line_start,
-        "end" => goto_line_end,
+        // NOTE: (slugbyte) home / end go to file start / last line (H / L do line start / end)
+        "home" => goto_file_start,
+        "end" => goto_last_line,
 
         "w" => move_next_word_start,
         "b" => move_prev_word_start,
@@ -35,7 +41,8 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
         "E" => move_next_long_word_end,
 
         "v" => select_mode,
-        "G" => goto_line,
+        // NOTE: (slugbyte) G is jump labels (goto line is :<number>)
+        "G" => goto_word,
         "g" => { "Goto"
             "g" => goto_file_start,
             "|" => goto_column,
@@ -70,12 +77,14 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
         "o" => open_below,
         "O" => open_above,
 
+        // NOTE: (slugbyte) D deletes without yanking; c changes without yanking, C yanks
         "d" => delete_selection,
-        "A-d" => delete_selection_noyank,
-        "c" => change_selection,
-        "A-c" => change_selection_noyank,
+        "D" | "A-d" => delete_selection_noyank,
+        "c" => change_selection_noyank,
+        "C" => change_selection,
 
-        "C" => copy_selection_on_next_line,
+        // NOTE: (slugbyte) copy-selection moved from C / A-C (C is now change)
+        "A-c" => copy_selection_on_next_line,
         "A-C" => copy_selection_on_prev_line,
 
 
@@ -85,11 +94,15 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
         "A-_" => merge_consecutive_selections,
         "S" => split_selection,
         ";" => collapse_selection,
-        "A-;" => flip_selections,
+        // NOTE: (slugbyte) tab flips, S-tab reverses contents
+        "tab" | "A-;" => flip_selections,
+        "S-tab" => reverse_selection_contents,
         "A-o" | "A-up" => expand_selection,
         "A-i" | "A-down" => shrink_selection,
         "A-I" | "A-S-down" => select_all_children,
-        "A-p" | "A-left" => select_prev_sibling,
+        // NOTE: (slugbyte) A-p is replace_with_yanked (workman), prev sibling stays on A-left
+        "A-left" => select_prev_sibling,
+        "A-p" => replace_with_yanked,
         "A-n" | "A-right" => select_next_sibling,
         "A-e" => move_parent_node_end,
         "A-b" => move_parent_node_start,
@@ -100,6 +113,7 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
         "X" => extend_to_line_bounds,
         "A-x" => shrink_to_line_bounds,
 
+        "M" => match_brackets,
         "m" => { "Match"
             "m" => match_brackets,
             "s" => surround_add,
@@ -157,25 +171,40 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
         // paste_all
         "P" => paste_before,
 
-        "Q" => record_macro,
-        "q" => replay_macro,
+        // NOTE: (slugbyte) macros on z / Z (view menus moved to q / Q)
+        "z" => record_macro,
+        "Z" => replay_macro,
+
+        // NOTE: (slugbyte) clipboard menu (was K "Kopy" on workman)
+        "C-ins" => yank_main_selection_to_clipboard,
+        "C-p" | "S-ins" => paste_clipboard_after,
+        "Y" => { "Clipboard"
+            "y" => yank_to_clipboard,
+            "Y" => yank_main_selection_to_clipboard,
+            "p" => paste_clipboard_after,
+            "P" => paste_clipboard_before,
+            "r" | "R" => replace_selections_with_clipboard,
+        },
 
         ">" => indent,
         "<" => unindent,
         "=" => format_selections,
         "J" => join_selections,
         "A-J" => join_selections_space,
-        "K" => keep_selections,
-        "A-K" => remove_selections,
+        // NOTE: (slugbyte) C-esc / backspace / C-backspace selection shortcuts from workman
+        "K" | "C-esc" => keep_selections,
+        "A-K" | "C-backspace" => remove_selections,
 
-        "," => keep_primary_selection,
-        "A-," => remove_primary_selection,
+        "A-," | "backspace" => remove_primary_selection,
 
         // "q" => record_macro,
         // "Q" => replay_macro,
 
         "&" => align_selections,
-        "_" => trim_selections,
+        // NOTE: (slugbyte) - / _ jump to prev / next diagnostic; trim moved from _ to A-=
+        "-" => goto_prev_diag,
+        "_" => goto_next_diag,
+        "A-=" => trim_selections,
 
         "(" => rotate_selections_backward,
         ")" => rotate_selections_forward,
@@ -184,11 +213,18 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
 
         "A-:" => ensure_selections_forward,
 
-        "esc" => normal_mode,
-        "C-b" | "pageup" => page_up,
-        "C-f" | "pagedown" => page_down,
-        "C-u" => page_cursor_half_up,
-        "C-d" => page_cursor_half_down,
+        // NOTE: (slugbyte) esc in normal mode collapses to the primary selection
+        "esc" => unruly_normal_mode_or_keep_primary_selection,
+        // NOTE: (slugbyte) C-f / C-b are half pages (C-d is goto definition), full pages on pageup / pagedown
+        "pageup" => page_up,
+        "pagedown" => page_down,
+        "C-b" | "C-u" => page_cursor_half_up,
+        "C-f" => page_cursor_half_down,
+        // NOTE: (slugbyte) C-d is goto definition (C-f / pagedown still page down)
+        "C-d" => goto_definition,
+        "C-r" => rename_symbol,
+        "A-j" => global_search,
+        "V" => align_view_top,
 
         "C-w" => { "Window"
             "C-w" | "w" => rotate_view,
@@ -218,9 +254,19 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
 
         // z family for save/restore/combine from/to sels from register
 
-        "C-i" | "tab" => jump_forward, // tab == <C-i>
-        "C-o" => jump_backward,
-        "C-s" => save_selection,
+        // NOTE: (slugbyte) window keys without the C-w prefix, same letters as the C-w menu
+        "C-s" => hsplit,
+        "C-v" => vsplit,
+        "C-q" => wclose,
+        "C-o" => wonly,
+        "C-h" => jump_view_left,
+        "C-j" => jump_view_down,
+        "C-k" => jump_view_up,
+        "C-l" => jump_view_right,
+
+        // NOTE: (slugbyte) jumplist on { / } (C-o is wonly now, save_selection is space J)
+        "{" => jump_backward,
+        "}" => jump_forward,
 
         "space" => { "Space"
             "f" => file_picker,
@@ -229,6 +275,7 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
             "." => file_explorer_in_current_buffer_directory,
             "b" => buffer_picker,
             "j" => jumplist_picker,
+            "J" => save_selection,
             "s" => lsp_or_syntax_symbol_picker,
             "S" => lsp_or_syntax_workspace_symbol_picker,
             "d" => diagnostics_picker,
@@ -293,34 +340,35 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
             "A-c" => toggle_line_comments,
             "?" => command_palette,
         },
-        "z" => { "View"
-            "z" | "c" => align_view_center,
+        // NOTE: (slugbyte) view menus moved from z / Z to q / Q
+        "q" => { "View"
+            "q" | "z" | "c" => align_view_center,
             "t" => align_view_top,
             "b" => align_view_bottom,
             "m" => align_view_middle,
             "k" | "up" => scroll_up,
             "j" | "down" => scroll_down,
-            "C-b" | "pageup" => page_up,
-            "C-f" | "pagedown" => page_down,
-            "C-u" | "backspace" => page_cursor_half_up,
-            "C-d" | "space" => page_cursor_half_down,
+            "pageup" => page_up,
+            "pagedown" => page_down,
+            "C-b" | "C-u" | "backspace" => page_cursor_half_up,
+            "C-f" | "C-d" | "space" => page_cursor_half_down,
 
             "/" => search,
             "?" => rsearch,
             "n" => search_next,
             "N" => search_prev,
         },
-        "Z" => { "View" sticky=true
-            "z" | "c" => align_view_center,
+        "Q" => { "View" sticky=true
+            "q" | "z" | "c" => align_view_center,
             "t" => align_view_top,
             "b" => align_view_bottom,
             "m" => align_view_middle,
             "k" | "up" => scroll_up,
             "j" | "down" => scroll_down,
-            "C-b" | "pageup" => page_up,
-            "C-f" | "pagedown" => page_down,
-            "C-u" | "backspace" => page_cursor_half_up,
-            "C-d" | "space" => page_cursor_half_down,
+            "pageup" => page_up,
+            "pagedown" => page_down,
+            "C-b" | "C-u" | "backspace" => page_cursor_half_up,
+            "C-f" | "C-d" | "space" => page_cursor_half_down,
 
             "/" => search,
             "?" => rsearch,
@@ -328,7 +376,7 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
             "N" => search_prev,
         },
 
-        "\"" => select_register,
+        "\"" | "@" => select_register,
         "|" => shell_pipe,
         "A-|" => shell_pipe_to,
         "!" => shell_insert_output,
@@ -345,6 +393,8 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
         "j" | "down" => extend_visual_line_down,
         "k" | "up" => extend_visual_line_up,
         "l" | "right" => extend_char_right,
+        "H" => extend_to_line_start,
+        "L" => extend_to_line_end,
 
         "w" => extend_next_word_start,
         "b" => extend_prev_word_start,
@@ -364,8 +414,6 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
         "T" => extend_till_prev_char,
         "F" => extend_prev_char,
 
-        "home" => extend_to_line_start,
-        "end" => extend_to_line_end,
         "esc" => exit_select_mode,
 
         "v" => normal_mode,
@@ -385,8 +433,8 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
         "C-x" => completion,
         "C-r" => insert_register,
 
-        "C-w" | "A-backspace" => delete_word_backward,
-        "A-d" | "A-del" => delete_word_forward,
+        "C-w" | "A-backspace" | "C-backspace" => delete_word_backward,
+        "A-d" | "A-del" | "C-del" => delete_word_forward,
         "C-u" => kill_to_line_start,
         "C-k" => kill_to_line_end,
         "C-h" | "backspace" | "S-backspace" => delete_char_backward,

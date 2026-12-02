@@ -13,7 +13,7 @@
 | `extend_line_down` | Extend down | select: `` gj `` |
 | `extend_visual_line_up` | Extend up | select: `` k ``, `` <up> `` |
 | `extend_visual_line_down` | Extend down | select: `` j ``, `` <down> `` |
-| `copy_selection_on_next_line` | Copy selection on next line | normal: `` C ``, select: `` C `` |
+| `copy_selection_on_next_line` | Copy selection on next line | normal: `` <A-c> ``, select: `` <A-c> `` |
 | `copy_selection_on_prev_line` | Copy selection on previous line | normal: `` <A-C> ``, select: `` <A-C> `` |
 | `move_next_word_start` | Move to start of next word | normal: `` w `` |
 | `move_prev_word_start` | Move to start of previous word | normal: `` b `` |
@@ -51,35 +51,35 @@
 | `find_prev_char` | Move to previous occurrence of char | normal: `` F `` |
 | `extend_till_prev_char` | Extend till previous occurrence of char | select: `` T `` |
 | `extend_prev_char` | Extend to previous occurrence of char | select: `` F `` |
-| `repeat_last_motion` | Repeat last motion | normal: `` <A-.> ``, select: `` <A-.> `` |
+| `repeat_last_motion` | Repeat last motion | normal: `` , ``, `` <A-.> ``, select: `` , ``, `` <A-.> `` |
 | `replace` | Replace with new char | normal: `` r ``, select: `` r `` |
-| `switch_case` | Switch (toggle) case | normal: `` ~ ``, select: `` ~ `` |
+| `switch_case` | Switch (toggle) case | normal: `` ' ``, `` ~ ``, select: `` ' ``, `` ~ `` |
 | `switch_to_uppercase` | Switch to uppercase | normal: `` <A-`> ``, select: `` <A-`> `` |
 | `switch_to_lowercase` | Switch to lowercase | normal: `` ` ``, select: `` ` `` |
-| `page_up` | Move page up | normal: `` <C-b> ``, `` Z<C-b> ``, `` z<C-b> ``, `` <pageup> ``, `` Z<pageup> ``, `` z<pageup> ``, select: `` <C-b> ``, `` Z<C-b> ``, `` z<C-b> ``, `` <pageup> ``, `` Z<pageup> ``, `` z<pageup> ``, insert: `` <pageup> `` |
-| `page_down` | Move page down | normal: `` <C-f> ``, `` Z<C-f> ``, `` z<C-f> ``, `` <pagedown> ``, `` Z<pagedown> ``, `` z<pagedown> ``, select: `` <C-f> ``, `` Z<C-f> ``, `` z<C-f> ``, `` <pagedown> ``, `` Z<pagedown> ``, `` z<pagedown> ``, insert: `` <pagedown> `` |
+| `page_up` | Move page up | normal: `` <pageup> ``, `` Q<pageup> ``, `` q<pageup> ``, select: `` <pageup> ``, `` Q<pageup> ``, `` q<pageup> ``, insert: `` <pageup> `` |
+| `page_down` | Move page down | normal: `` <pagedown> ``, `` Q<pagedown> ``, `` q<pagedown> ``, select: `` <pagedown> ``, `` Q<pagedown> ``, `` q<pagedown> ``, insert: `` <pagedown> `` |
 | `half_page_up` | Move half page up |  |
 | `half_page_down` | Move half page down |  |
 | `page_cursor_up` | Move page and cursor up |  |
 | `page_cursor_down` | Move page and cursor down |  |
-| `page_cursor_half_up` | Move page and cursor half up | normal: `` <C-u> ``, `` Z<C-u> ``, `` z<C-u> ``, `` Z<backspace> ``, `` z<backspace> ``, select: `` <C-u> ``, `` Z<C-u> ``, `` z<C-u> ``, `` Z<backspace> ``, `` z<backspace> `` |
-| `page_cursor_half_down` | Move page and cursor half down | normal: `` <C-d> ``, `` Z<C-d> ``, `` z<C-d> ``, `` Z<space> ``, `` z<space> ``, select: `` <C-d> ``, `` Z<C-d> ``, `` z<C-d> ``, `` Z<space> ``, `` z<space> `` |
+| `page_cursor_half_up` | Move page and cursor half up | normal: `` <C-b> ``, `` <C-u> ``, `` Q<C-b> ``, `` Q<C-u> ``, `` q<C-b> ``, `` q<C-u> ``, `` Q<backspace> ``, `` q<backspace> ``, select: `` <C-b> ``, `` <C-u> ``, `` Q<C-b> ``, `` Q<C-u> ``, `` q<C-b> ``, `` q<C-u> ``, `` Q<backspace> ``, `` q<backspace> `` |
+| `page_cursor_half_down` | Move page and cursor half down | normal: `` <C-f> ``, `` Q<C-d> ``, `` Q<C-f> ``, `` q<C-d> ``, `` q<C-f> ``, `` Q<space> ``, `` q<space> ``, select: `` <C-f> ``, `` Q<C-d> ``, `` Q<C-f> ``, `` q<C-d> ``, `` q<C-f> ``, `` Q<space> ``, `` q<space> `` |
 | `select_all` | Select whole document | normal: `` % ``, select: `` % `` |
 | `select_regex` | Select all regex matches inside selections | normal: `` s ``, select: `` s `` |
 | `split_selection` | Split selections on regex matches | normal: `` S ``, select: `` S `` |
 | `split_selection_on_newline` | Split selection on newlines | normal: `` <A-s> ``, select: `` <A-s> `` |
 | `merge_selections` | Merge selections | normal: `` <A-minus> ``, select: `` <A-minus> `` |
 | `merge_consecutive_selections` | Merge consecutive selections | normal: `` <A-_> ``, select: `` <A-_> `` |
-| `search` | Search for regex pattern | normal: `` / ``, `` Z/ ``, `` z/ ``, select: `` / ``, `` Z/ ``, `` z/ `` |
-| `rsearch` | Reverse search for regex pattern | normal: `` ? ``, `` Z? ``, `` z? ``, select: `` ? ``, `` Z? ``, `` z? `` |
-| `search_next` | Select next search match | normal: `` n ``, `` Zn ``, `` zn ``, select: `` Zn ``, `` zn `` |
-| `search_prev` | Select previous search match | normal: `` N ``, `` ZN ``, `` zN ``, select: `` ZN ``, `` zN `` |
+| `search` | Search for regex pattern | normal: `` / ``, `` Q/ ``, `` q/ ``, select: `` / ``, `` Q/ ``, `` q/ `` |
+| `rsearch` | Reverse search for regex pattern | normal: `` ? ``, `` Q? ``, `` q? ``, select: `` ? ``, `` Q? ``, `` q? `` |
+| `search_next` | Select next search match | normal: `` n ``, `` Qn ``, `` qn ``, select: `` Qn ``, `` qn `` |
+| `search_prev` | Select previous search match | normal: `` N ``, `` QN ``, `` qN ``, select: `` QN ``, `` qN `` |
 | `extend_search_next` | Add next search match to selection | select: `` n `` |
 | `extend_search_prev` | Add previous search match to selection | select: `` N `` |
 | `search_selection` | Use current selection as search pattern | normal: `` <A-*> ``, select: `` <A-*> `` |
 | `search_selection_detect_word_boundaries` | Use current selection as the search pattern, automatically wrapping with `\b` on word boundaries | normal: `` * ``, select: `` * `` |
 | `make_search_word_bounded` | Modify current search to make it word bounded |  |
-| `global_search` | Global search in workspace folder | normal: `` <space>/ ``, select: `` <space>/ `` |
+| `global_search` | Global search in workspace folder | normal: `` <A-j> ``, `` <space>/ ``, select: `` <A-j> ``, `` <space>/ `` |
 | `extend_line` | Select current line, if already selected, extend to another line based on the anchor |  |
 | `extend_line_below` | Select current line, if already selected, extend to next line | normal: `` x ``, select: `` x `` |
 | `extend_line_above` | Select current line, if already selected, extend to previous line |  |
@@ -88,11 +88,11 @@
 | `extend_to_line_bounds` | Extend selection to line bounds | normal: `` X ``, select: `` X `` |
 | `shrink_to_line_bounds` | Shrink selection to line bounds | normal: `` <A-x> ``, select: `` <A-x> `` |
 | `delete_selection` | Delete selection | normal: `` d ``, select: `` d `` |
-| `delete_selection_noyank` | Delete selection without yanking | normal: `` <A-d> ``, select: `` <A-d> `` |
-| `change_selection` | Change selection | normal: `` c ``, select: `` c `` |
-| `change_selection_noyank` | Change selection without yanking | normal: `` <A-c> ``, select: `` <A-c> `` |
+| `delete_selection_noyank` | Delete selection without yanking | normal: `` D ``, `` <A-d> ``, select: `` D ``, `` <A-d> `` |
+| `change_selection` | Change selection | normal: `` C ``, select: `` C `` |
+| `change_selection_noyank` | Change selection without yanking | normal: `` c ``, select: `` c `` |
 | `collapse_selection` | Collapse selection into single cursor | normal: `` ; ``, select: `` ; `` |
-| `flip_selections` | Flip selection cursor and anchor | normal: `` <A-;> ``, select: `` <A-;> `` |
+| `flip_selections` | Flip selection cursor and anchor | normal: `` <A-;> ``, `` <tab> ``, select: `` <A-;> ``, `` <tab> `` |
 | `ensure_selections_forward` | Ensure all selections face forward | normal: `` <A-:> ``, select: `` <A-:> `` |
 | `insert_mode` | Insert before selection | normal: `` i ``, select: `` i `` |
 | `append_mode` | Append after selection | normal: `` a ``, select: `` a `` |
@@ -121,16 +121,17 @@
 | `insert_at_line_end` | Insert at end of line | normal: `` A ``, select: `` A `` |
 | `open_below` | Open new line below selection | normal: `` o ``, select: `` o `` |
 | `open_above` | Open new line above selection | normal: `` O ``, select: `` O `` |
-| `normal_mode` | Enter normal mode | normal: `` <esc> ``, select: `` v ``, insert: `` <esc> `` |
+| `normal_mode` | Enter normal mode | select: `` v ``, insert: `` <esc> `` |
+| `unruly_normal_mode_or_keep_primary_selection` | Enter normal mode (if not Normal) or keep primary selection | normal: `` <esc> `` |
 | `select_mode` | Enter selection extend mode | normal: `` v `` |
 | `exit_select_mode` | Exit selection mode | select: `` <esc> `` |
-| `goto_definition` | Goto definition | normal: `` gd ``, select: `` gd `` |
+| `goto_definition` | Goto definition | normal: `` gd ``, `` <C-d> ``, select: `` gd ``, `` <C-d> `` |
 | `goto_declaration` | Goto declaration | normal: `` gD ``, select: `` gD `` |
 | `add_newline_above` | Add newline above | normal: `` [<space> ``, select: `` [<space> `` |
 | `add_newline_below` | Add newline below | normal: `` ]<space> ``, select: `` ]<space> `` |
 | `goto_type_definition` | Goto type definition | normal: `` gy ``, select: `` gy `` |
 | `goto_implementation` | Goto implementation | normal: `` gi ``, select: `` gi `` |
-| `goto_file_start` | Goto line number `<n>` else file start | normal: `` gg `` |
+| `goto_file_start` | Goto line number `<n>` else file start | normal: `` gg ``, `` <home> ``, select: `` <home> `` |
 | `goto_file_end` | Goto file end |  |
 | `extend_to_file_start` | Extend to line number `<n>` else file start | select: `` gg `` |
 | `extend_to_file_end` | Extend to file end |  |
@@ -144,29 +145,29 @@
 | `goto_last_accessed_file` | Goto last accessed file | normal: `` ga ``, select: `` ga `` |
 | `goto_last_modified_file` | Goto last modified file | normal: `` gm ``, select: `` gm `` |
 | `goto_last_modification` | Goto last modification | normal: `` g. ``, select: `` g. `` |
-| `goto_line` | Goto line | normal: `` G ``, select: `` G `` |
-| `goto_last_line` | Goto last line | normal: `` ge `` |
+| `goto_line` | Goto line |  |
+| `goto_last_line` | Goto last line | normal: `` ge ``, `` <end> ``, select: `` <end> `` |
 | `extend_to_last_line` | Extend to last line | select: `` ge `` |
 | `goto_first_diag` | Goto first diagnostic | normal: `` [D ``, select: `` [D `` |
 | `goto_last_diag` | Goto last diagnostic | normal: `` ]D ``, select: `` ]D `` |
-| `goto_next_diag` | Goto next diagnostic | normal: `` ]d ``, select: `` ]d `` |
-| `goto_prev_diag` | Goto previous diagnostic | normal: `` [d ``, select: `` [d `` |
+| `goto_next_diag` | Goto next diagnostic | normal: `` _ ``, `` ]d ``, select: `` _ ``, `` ]d `` |
+| `goto_prev_diag` | Goto previous diagnostic | normal: `` [d ``, `` <minus> ``, select: `` [d ``, `` <minus> `` |
 | `goto_next_change` | Goto next change | normal: `` ]g ``, select: `` ]g `` |
 | `goto_prev_change` | Goto previous change | normal: `` [g ``, select: `` [g `` |
 | `goto_first_change` | Goto first change | normal: `` [G ``, select: `` [G `` |
 | `goto_last_change` | Goto last change | normal: `` ]G ``, select: `` ]G `` |
-| `goto_line_start` | Goto line start | normal: `` gh ``, `` <home> ``, select: `` gh ``, insert: `` <home> `` |
-| `goto_line_end` | Goto line end | normal: `` gl ``, `` <end> ``, select: `` gl `` |
+| `goto_line_start` | Goto line start | normal: `` gh ``, select: `` gh ``, insert: `` <home> `` |
+| `goto_line_end` | Goto line end | normal: `` gl ``, select: `` gl `` |
 | `goto_column` | Goto column | normal: `` g\| `` |
 | `extend_to_column` | Extend to column | select: `` g\| `` |
 | `goto_next_buffer` | Goto next buffer | normal: `` gn ``, select: `` gn `` |
 | `goto_previous_buffer` | Goto previous buffer | normal: `` gp ``, select: `` gp `` |
 | `goto_line_end_newline` | Goto newline at line end | insert: `` <end> `` |
 | `goto_first_nonwhitespace` | Goto first non-blank in line | normal: `` gs ``, select: `` gs `` |
-| `trim_selections` | Trim whitespace from selections | normal: `` _ ``, select: `` _ `` |
-| `extend_to_line_start` | Extend to line start | select: `` <home> `` |
-| `extend_to_first_nonwhitespace` | Extend to first non-blank in line |  |
-| `extend_to_line_end` | Extend to line end | select: `` <end> `` |
+| `trim_selections` | Trim whitespace from selections | normal: `` <A-=> ``, select: `` <A-=> `` |
+| `extend_to_line_start` | Extend to line start | select: `` H `` |
+| `extend_to_first_nonwhitespace` | Extend to first non-blank in line | normal: `` H `` |
+| `extend_to_line_end` | Extend to line end | normal: `` L ``, select: `` L `` |
 | `extend_to_line_end_newline` | Extend to line end |  |
 | `signature_help` | Show signature help |  |
 | `smart_tab` | Insert tab if all cursors have all whitespace to their left; otherwise, run a separate command. | insert: `` <tab> `` |
@@ -176,8 +177,8 @@
 | `append_char_interactive` | Append an interactively-chosen char |  |
 | `delete_char_backward` | Delete previous char | insert: `` <C-h> ``, `` <backspace> ``, `` <S-backspace> `` |
 | `delete_char_forward` | Delete next char | insert: `` <C-d> ``, `` <del> `` |
-| `delete_word_backward` | Delete previous word | insert: `` <C-w> ``, `` <A-backspace> `` |
-| `delete_word_forward` | Delete next word | insert: `` <A-d> ``, `` <A-del> `` |
+| `delete_word_backward` | Delete previous word | insert: `` <C-w> ``, `` <A-backspace> ``, `` <C-backspace> `` |
+| `delete_word_forward` | Delete next word | insert: `` <A-d> ``, `` <A-del> ``, `` <C-del> `` |
 | `kill_to_line_start` | Delete till start of line | insert: `` <C-u> `` |
 | `kill_to_line_end` | Delete till end of line | insert: `` <C-k> `` |
 | `undo` | Undo change | normal: `` u ``, select: `` u `` |
@@ -186,20 +187,20 @@
 | `later` | Move forward in history | normal: `` <A-U> ``, select: `` <A-U> `` |
 | `commit_undo_checkpoint` | Commit changes to new checkpoint | insert: `` <C-s> `` |
 | `yank` | Yank selection | normal: `` y ``, select: `` y `` |
-| `yank_to_clipboard` | Yank selections to clipboard | normal: `` <space>y ``, select: `` <space>y `` |
+| `yank_to_clipboard` | Yank selections to clipboard | normal: `` Yy ``, `` <space>y ``, select: `` Yy ``, `` <space>y `` |
 | `yank_to_primary_clipboard` | Yank selections to primary clipboard |  |
 | `yank_joined` | Join and yank selections |  |
 | `yank_joined_to_clipboard` | Join and yank selections to clipboard |  |
-| `yank_main_selection_to_clipboard` | Yank main selection to clipboard | normal: `` <space>Y ``, select: `` <space>Y `` |
+| `yank_main_selection_to_clipboard` | Yank main selection to clipboard | normal: `` YY ``, `` <C-ins> ``, `` <space>Y ``, select: `` YY ``, `` <C-ins> ``, `` <space>Y `` |
 | `yank_joined_to_primary_clipboard` | Join and yank selections to primary clipboard |  |
 | `yank_main_selection_to_primary_clipboard` | Yank main selection to primary clipboard |  |
-| `replace_with_yanked` | Replace with yanked text | normal: `` R ``, select: `` R `` |
-| `replace_selections_with_clipboard` | Replace selections by clipboard content | normal: `` <space>R ``, select: `` <space>R `` |
+| `replace_with_yanked` | Replace with yanked text | normal: `` <A-p> ``, select: `` <A-p> `` |
+| `replace_selections_with_clipboard` | Replace selections by clipboard content | normal: `` YR ``, `` Yr ``, `` <space>R ``, select: `` YR ``, `` Yr ``, `` <space>R `` |
 | `replace_selections_with_primary_clipboard` | Replace selections by primary clipboard |  |
 | `paste_after` | Paste after selection | normal: `` p ``, select: `` p `` |
 | `paste_before` | Paste before selection | normal: `` P ``, select: `` P `` |
-| `paste_clipboard_after` | Paste clipboard after selections | normal: `` <space>p ``, select: `` <space>p `` |
-| `paste_clipboard_before` | Paste clipboard before selections | normal: `` <space>P ``, select: `` <space>P `` |
+| `paste_clipboard_after` | Paste clipboard after selections | normal: `` Yp ``, `` <C-p> ``, `` <S-ins> ``, `` <space>p ``, select: `` Yp ``, `` <C-p> ``, `` <S-ins> ``, `` <space>p `` |
+| `paste_clipboard_before` | Paste clipboard before selections | normal: `` YP ``, `` <space>P ``, select: `` YP ``, `` <space>P `` |
 | `paste_primary_clipboard_after` | Paste primary clipboard after selections |  |
 | `paste_primary_clipboard_before` | Paste primary clipboard before selections |  |
 | `indent` | Indent selection | normal: `` <gt> ``, select: `` <gt> `` |
@@ -207,13 +208,13 @@
 | `format_selections` | Format selection | normal: `` = ``, select: `` = `` |
 | `join_selections` | Join lines inside selection | normal: `` J ``, select: `` J `` |
 | `join_selections_space` | Join lines inside selection and select spaces | normal: `` <A-J> ``, select: `` <A-J> `` |
-| `keep_selections` | Keep selections matching regex | normal: `` K ``, select: `` K `` |
-| `remove_selections` | Remove selections matching regex | normal: `` <A-K> ``, select: `` <A-K> `` |
+| `keep_selections` | Keep selections matching regex | normal: `` K ``, `` <C-esc> ``, select: `` K ``, `` <C-esc> `` |
+| `remove_selections` | Remove selections matching regex | normal: `` <A-K> ``, `` <C-backspace> ``, select: `` <A-K> ``, `` <C-backspace> `` |
 | `align_selections` | Align selections in column | normal: `` & ``, select: `` & `` |
-| `keep_primary_selection` | Keep primary selection | normal: `` , ``, select: `` , `` |
-| `remove_primary_selection` | Remove primary selection | normal: `` <A-,> ``, select: `` <A-,> `` |
+| `keep_primary_selection` | Keep primary selection |  |
+| `remove_primary_selection` | Remove primary selection | normal: `` <A-,> ``, `` <backspace> ``, select: `` <A-,> ``, `` <backspace> `` |
 | `completion` | Invoke completion popup | insert: `` <C-x> `` |
-| `hover` | Show docs for item under cursor | normal: `` <space>k ``, select: `` <space>k `` |
+| `hover` | Show docs for item under cursor | normal: `` R ``, `` <space>k ``, select: `` R ``, `` <space>k `` |
 | `toggle_comments` | Comment/uncomment selections | normal: `` <C-c> ``, `` <space>c ``, select: `` <C-c> ``, `` <space>c `` |
 | `toggle_line_comments` | Line comment/uncomment selections | normal: `` <space><A-c> ``, select: `` <space><A-c> `` |
 | `toggle_block_comments` | Block comment/uncomment selections | normal: `` <space>C ``, select: `` <space>C `` |
@@ -221,20 +222,20 @@
 | `rotate_selections_backward` | Rotate selections backward | normal: `` ( ``, select: `` ( `` |
 | `rotate_selection_contents_forward` | Rotate selection contents forward | normal: `` <A-)> ``, select: `` <A-)> `` |
 | `rotate_selection_contents_backward` | Rotate selections contents backward | normal: `` <A-(> ``, select: `` <A-(> `` |
-| `reverse_selection_contents` | Reverse selections contents |  |
+| `reverse_selection_contents` | Reverse selections contents | normal: `` <S-tab> ``, select: `` <S-tab> `` |
 | `expand_selection` | Expand selection to parent syntax node | normal: `` <A-o> ``, `` <A-up> ``, select: `` <A-o> ``, `` <A-up> `` |
 | `shrink_selection` | Shrink selection to previously expanded syntax node | normal: `` <A-i> ``, `` <A-down> ``, select: `` <A-i> ``, `` <A-down> `` |
 | `select_next_sibling` | Select next sibling in the syntax tree | normal: `` <A-n> ``, `` <A-right> ``, select: `` <A-n> ``, `` <A-right> `` |
-| `select_prev_sibling` | Select previous sibling the in syntax tree | normal: `` <A-p> ``, `` <A-left> ``, select: `` <A-p> ``, `` <A-left> `` |
+| `select_prev_sibling` | Select previous sibling the in syntax tree | normal: `` <A-left> ``, select: `` <A-left> `` |
 | `select_all_siblings` | Select all siblings of the current node | normal: `` <A-a> ``, select: `` <A-a> `` |
 | `select_all_children` | Select all children of the current node | normal: `` <A-I> ``, `` <S-A-down> ``, select: `` <A-I> ``, `` <S-A-down> `` |
-| `jump_forward` | Jump forward on jumplist | normal: `` <C-i> ``, `` <tab> ``, select: `` <C-i> ``, `` <tab> `` |
-| `jump_backward` | Jump backward on jumplist | normal: `` <C-o> ``, select: `` <C-o> `` |
-| `save_selection` | Save current selection to jumplist | normal: `` <C-s> ``, select: `` <C-s> `` |
-| `jump_view_right` | Jump to right split | normal: `` <C-w>l ``, `` <space>wl ``, `` <C-w><C-l> ``, `` <C-w><right> ``, `` <space>w<C-l> ``, `` <space>w<right> ``, select: `` <C-w>l ``, `` <space>wl ``, `` <C-w><C-l> ``, `` <C-w><right> ``, `` <space>w<C-l> ``, `` <space>w<right> `` |
-| `jump_view_left` | Jump to left split | normal: `` <C-w>h ``, `` <space>wh ``, `` <C-w><C-h> ``, `` <C-w><left> ``, `` <space>w<C-h> ``, `` <space>w<left> ``, select: `` <C-w>h ``, `` <space>wh ``, `` <C-w><C-h> ``, `` <C-w><left> ``, `` <space>w<C-h> ``, `` <space>w<left> `` |
-| `jump_view_up` | Jump to split above | normal: `` <C-w>k ``, `` <C-w><up> ``, `` <space>wk ``, `` <C-w><C-k> ``, `` <space>w<up> ``, `` <space>w<C-k> ``, select: `` <C-w>k ``, `` <C-w><up> ``, `` <space>wk ``, `` <C-w><C-k> ``, `` <space>w<up> ``, `` <space>w<C-k> `` |
-| `jump_view_down` | Jump to split below | normal: `` <C-w>j ``, `` <space>wj ``, `` <C-w><C-j> ``, `` <C-w><down> ``, `` <space>w<C-j> ``, `` <space>w<down> ``, select: `` <C-w>j ``, `` <space>wj ``, `` <C-w><C-j> ``, `` <C-w><down> ``, `` <space>w<C-j> ``, `` <space>w<down> `` |
+| `jump_forward` | Jump forward on jumplist | normal: `` } ``, select: `` } `` |
+| `jump_backward` | Jump backward on jumplist | normal: `` { ``, select: `` { `` |
+| `save_selection` | Save current selection to jumplist | normal: `` <space>J ``, select: `` <space>J `` |
+| `jump_view_right` | Jump to right split | normal: `` <C-l> ``, `` <C-w>l ``, `` <space>wl ``, `` <C-w><C-l> ``, `` <C-w><right> ``, `` <space>w<C-l> ``, `` <space>w<right> ``, select: `` <C-l> ``, `` <C-w>l ``, `` <space>wl ``, `` <C-w><C-l> ``, `` <C-w><right> ``, `` <space>w<C-l> ``, `` <space>w<right> `` |
+| `jump_view_left` | Jump to left split | normal: `` <C-h> ``, `` <C-w>h ``, `` <space>wh ``, `` <C-w><C-h> ``, `` <C-w><left> ``, `` <space>w<C-h> ``, `` <space>w<left> ``, select: `` <C-h> ``, `` <C-w>h ``, `` <space>wh ``, `` <C-w><C-h> ``, `` <C-w><left> ``, `` <space>w<C-h> ``, `` <space>w<left> `` |
+| `jump_view_up` | Jump to split above | normal: `` <C-k> ``, `` <C-w>k ``, `` <C-w><up> ``, `` <space>wk ``, `` <C-w><C-k> ``, `` <space>w<up> ``, `` <space>w<C-k> ``, select: `` <C-k> ``, `` <C-w>k ``, `` <C-w><up> ``, `` <space>wk ``, `` <C-w><C-k> ``, `` <space>w<up> ``, `` <space>w<C-k> `` |
+| `jump_view_down` | Jump to split below | normal: `` <C-j> ``, `` <C-w>j ``, `` <space>wj ``, `` <C-w><C-j> ``, `` <C-w><down> ``, `` <space>w<C-j> ``, `` <space>w<down> ``, select: `` <C-j> ``, `` <C-w>j ``, `` <space>wj ``, `` <C-w><C-j> ``, `` <C-w><down> ``, `` <space>w<C-j> ``, `` <space>w<down> `` |
 | `swap_view_right` | Swap with right split | normal: `` <C-w>L ``, `` <space>wL ``, select: `` <C-w>L ``, `` <space>wL `` |
 | `swap_view_left` | Swap with left split | normal: `` <C-w>H ``, `` <space>wH ``, select: `` <C-w>H ``, `` <space>wH `` |
 | `swap_view_up` | Swap with split above | normal: `` <C-w>K ``, `` <space>wK ``, select: `` <C-w>K ``, `` <space>wK `` |
@@ -242,22 +243,22 @@
 | `transpose_view` | Transpose splits | normal: `` <C-w>t ``, `` <space>wt ``, `` <C-w><C-t> ``, `` <space>w<C-t> ``, select: `` <C-w>t ``, `` <space>wt ``, `` <C-w><C-t> ``, `` <space>w<C-t> `` |
 | `rotate_view` | Goto next window | normal: `` <C-w>w ``, `` <space>ww ``, `` <C-w><C-w> ``, `` <space>w<C-w> ``, select: `` <C-w>w ``, `` <space>ww ``, `` <C-w><C-w> ``, `` <space>w<C-w> `` |
 | `rotate_view_reverse` | Goto previous window |  |
-| `hsplit` | Horizontal bottom split | normal: `` <C-w>s ``, `` <space>ws ``, `` <C-w><C-s> ``, `` <space>w<C-s> ``, select: `` <C-w>s ``, `` <space>ws ``, `` <C-w><C-s> ``, `` <space>w<C-s> `` |
+| `hsplit` | Horizontal bottom split | normal: `` <C-s> ``, `` <C-w>s ``, `` <space>ws ``, `` <C-w><C-s> ``, `` <space>w<C-s> ``, select: `` <C-s> ``, `` <C-w>s ``, `` <space>ws ``, `` <C-w><C-s> ``, `` <space>w<C-s> `` |
 | `hsplit_new` | Horizontal bottom split scratch buffer | normal: `` <C-w>ns ``, `` <space>wns ``, `` <C-w>n<C-s> ``, `` <space>wn<C-s> ``, select: `` <C-w>ns ``, `` <space>wns ``, `` <C-w>n<C-s> ``, `` <space>wn<C-s> `` |
-| `vsplit` | Vertical right split | normal: `` <C-w>v ``, `` <space>wv ``, `` <C-w><C-v> ``, `` <space>w<C-v> ``, select: `` <C-w>v ``, `` <space>wv ``, `` <C-w><C-v> ``, `` <space>w<C-v> `` |
+| `vsplit` | Vertical right split | normal: `` <C-v> ``, `` <C-w>v ``, `` <space>wv ``, `` <C-w><C-v> ``, `` <space>w<C-v> ``, select: `` <C-v> ``, `` <C-w>v ``, `` <space>wv ``, `` <C-w><C-v> ``, `` <space>w<C-v> `` |
 | `vsplit_new` | Vertical right split scratch buffer | normal: `` <C-w>nv ``, `` <space>wnv ``, `` <C-w>n<C-v> ``, `` <space>wn<C-v> ``, select: `` <C-w>nv ``, `` <space>wnv ``, `` <C-w>n<C-v> ``, `` <space>wn<C-v> `` |
-| `wclose` | Close window | normal: `` <C-w>q ``, `` <space>wq ``, `` <C-w><C-q> ``, `` <space>w<C-q> ``, select: `` <C-w>q ``, `` <space>wq ``, `` <C-w><C-q> ``, `` <space>w<C-q> `` |
-| `wonly` | Close windows except current | normal: `` <C-w>o ``, `` <space>wo ``, `` <C-w><C-o> ``, `` <space>w<C-o> ``, select: `` <C-w>o ``, `` <space>wo ``, `` <C-w><C-o> ``, `` <space>w<C-o> `` |
-| `select_register` | Select register | normal: `` " ``, select: `` " `` |
+| `wclose` | Close window | normal: `` <C-q> ``, `` <C-w>q ``, `` <space>wq ``, `` <C-w><C-q> ``, `` <space>w<C-q> ``, select: `` <C-q> ``, `` <C-w>q ``, `` <space>wq ``, `` <C-w><C-q> ``, `` <space>w<C-q> `` |
+| `wonly` | Close windows except current | normal: `` <C-o> ``, `` <C-w>o ``, `` <space>wo ``, `` <C-w><C-o> ``, `` <space>w<C-o> ``, select: `` <C-o> ``, `` <C-w>o ``, `` <space>wo ``, `` <C-w><C-o> ``, `` <space>w<C-o> `` |
+| `select_register` | Select register | normal: `` " ``, `` @ ``, select: `` " ``, `` @ `` |
 | `insert_register` | Insert register | insert: `` <C-r> `` |
 | `copy_between_registers` | Copy between two registers |  |
-| `align_view_middle` | Align view middle | normal: `` Zm ``, `` zm ``, select: `` Zm ``, `` zm `` |
-| `align_view_top` | Align view top | normal: `` Zt ``, `` zt ``, select: `` Zt ``, `` zt `` |
-| `align_view_center` | Align view center | normal: `` Zc ``, `` Zz ``, `` zc ``, `` zz ``, select: `` Zc ``, `` Zz ``, `` zc ``, `` zz `` |
-| `align_view_bottom` | Align view bottom | normal: `` Zb ``, `` zb ``, select: `` Zb ``, `` zb `` |
-| `scroll_up` | Scroll view up | normal: `` Zk ``, `` zk ``, `` Z<up> ``, `` z<up> ``, select: `` Zk ``, `` zk ``, `` Z<up> ``, `` z<up> `` |
-| `scroll_down` | Scroll view down | normal: `` Zj ``, `` zj ``, `` Z<down> ``, `` z<down> ``, select: `` Zj ``, `` zj ``, `` Z<down> ``, `` z<down> `` |
-| `match_brackets` | Goto matching bracket | normal: `` mm ``, select: `` mm `` |
+| `align_view_middle` | Align view middle | normal: `` Qm ``, `` qm ``, select: `` Qm ``, `` qm `` |
+| `align_view_top` | Align view top | normal: `` V ``, `` Qt ``, `` qt ``, select: `` V ``, `` Qt ``, `` qt `` |
+| `align_view_center` | Align view center | normal: `` Qc ``, `` Qq ``, `` Qz ``, `` qc ``, `` qq ``, `` qz ``, select: `` Qc ``, `` Qq ``, `` Qz ``, `` qc ``, `` qq ``, `` qz `` |
+| `align_view_bottom` | Align view bottom | normal: `` Qb ``, `` qb ``, select: `` Qb ``, `` qb `` |
+| `scroll_up` | Scroll view up | normal: `` Qk ``, `` qk ``, `` Q<up> ``, `` q<up> ``, select: `` Qk ``, `` qk ``, `` Q<up> ``, `` q<up> `` |
+| `scroll_down` | Scroll view down | normal: `` Qj ``, `` qj ``, `` Q<down> ``, `` q<down> ``, select: `` Qj ``, `` qj ``, `` Q<down> ``, `` q<down> `` |
+| `match_brackets` | Goto matching bracket | normal: `` M ``, `` mm ``, select: `` M ``, `` mm `` |
 | `surround_add` | Surround add | normal: `` ms ``, select: `` ms `` |
 | `surround_replace` | Surround replace | normal: `` mr ``, select: `` mr `` |
 | `surround_delete` | Surround delete | normal: `` md ``, select: `` md `` |
@@ -301,13 +302,13 @@
 | `shell_append_output` | Append shell command output after selections | normal: `` <A-!> ``, select: `` <A-!> `` |
 | `shell_keep_pipe` | Filter selections with shell predicate | normal: `` $ ``, select: `` $ `` |
 | `suspend` | Suspend and return to shell | normal: `` <C-z> ``, select: `` <C-z> `` |
-| `rename_symbol` | Rename symbol | normal: `` <space>r ``, select: `` <space>r `` |
+| `rename_symbol` | Rename symbol | normal: `` <C-r> ``, `` <space>r ``, select: `` <C-r> ``, `` <space>r `` |
 | `increment` | Increment item under cursor | normal: `` <C-a> ``, select: `` <C-a> `` |
 | `decrement` | Decrement item under cursor | normal: `` <C-x> ``, select: `` <C-x> `` |
-| `record_macro` | Record macro | normal: `` Q ``, select: `` Q `` |
-| `replay_macro` | Replay macro | normal: `` q ``, select: `` q `` |
+| `record_macro` | Record macro | normal: `` z ``, select: `` z `` |
+| `replay_macro` | Replay macro | normal: `` Z ``, select: `` Z `` |
 | `command_palette` | Open command palette | normal: `` <space>? ``, select: `` <space>? `` |
-| `goto_word` | Jump to a two-character label | normal: `` gw `` |
+| `goto_word` | Jump to a two-character label | normal: `` G ``, `` gw ``, select: `` G `` |
 | `extend_to_word` | Extend to a two-character label | select: `` gw `` |
 | `goto_next_tabstop` | Goto next snippet placeholder |  |
 | `goto_prev_tabstop` | Goto next snippet placeholder |  |

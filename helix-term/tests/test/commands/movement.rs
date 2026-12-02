@@ -777,7 +777,7 @@ async fn test_select_prev_sibling() -> anyhow::Result<()> {
                 fn dec(x: usize) -> usize { x - 1 }
                 #[|f]#n ident(x: usize) -> usize { x }
             "##},
-            "<A-p>",
+            "<A-left>",
             indoc! {r##"
                 fn inc(x: usize) -> usize { x + 1 }
                 #[|fn dec(x: usize) -> usize { x - 1 }]#
@@ -791,7 +791,7 @@ async fn test_select_prev_sibling() -> anyhow::Result<()> {
                 fn dec(x: usize) -> usize { x - 1 }
                 #[|f]#n ident(x: usize) -> usize { x }
             "##},
-            "<A-p><A-;><A-p>",
+            "<A-left><A-;><A-left>",
             indoc! {r##"
                 #[|fn inc(x: usize) -> usize { x + 1 }]#
                 fn dec(x: usize) -> usize { x - 1 }

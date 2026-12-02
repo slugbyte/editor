@@ -150,7 +150,8 @@ async fn test_changes_in_splits_apply_to_all_views() -> anyhow::Result<()> {
     // was not updated and after the `kd` step, pointed outside of the document.
     test((
         "#[|]#",
-        "<C-w>v[<space><C-s><C-w>wkd<C-w>qd",
+        // NOTE: (slugbyte) save_selection is <space>J instead of <C-s>
+        "<C-w>v[<space><space>J<C-w>wkd<C-w>qd",
         "#[|]#",
         LineFeedHandling::AsIs,
     ))
@@ -187,7 +188,7 @@ async fn test_changes_in_splits_apply_to_all_views() -> anyhow::Result<()> {
     // * %d           Clean up the buffer.
     test((
         "#[|]#",
-        "3[<space><C-w>v<C-s><C-w>wuu3[<space><C-w>q%d",
+        "3[<space><C-w>v<space>J<C-w>wuu3[<space><C-w>q%d", // NOTE: (slugbyte) save_selection is <space>J
         "#[|]#",
         LineFeedHandling::AsIs,
     ))
@@ -206,7 +207,7 @@ async fn test_changes_in_splits_jumplist_sync() -> anyhow::Result<()> {
     // selection on "test" (which was deleted in the other view).
     test((
         "#[test|]#",
-        "<C-w>sgf<C-w>wd<C-w>w<C-o><C-w>qd",
+        "<C-w>sgf<C-w>wd<C-w>w{<C-w>qd", // NOTE: (slugbyte) jump_backward is {
         "#[|]#",
         LineFeedHandling::AsIs,
     ))

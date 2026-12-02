@@ -834,7 +834,7 @@ async fn tree_sitter_motions_work_across_injections() -> anyhow::Result<()> {
         AppBuilder::new().with_file("foo.html", None),
         (
             "<script>let #[|x]# = 1;</script>",
-            "<A-p>",
+            "<A-left>",
             "<script>#[|let]# x = 1;</script>",
         ),
     )

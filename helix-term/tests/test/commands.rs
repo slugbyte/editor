@@ -38,7 +38,7 @@ async fn test_selection_duplication() -> anyhow::Result<()> {
             ipsum
             dolor
             "},
-        "CC",
+        "<A-c><A-c>", // NOTE: (slugbyte) copy_selection_on_next_line is A-c
         indoc! {"\
             #(lo|)#rem
             #(ip|)#sum
@@ -54,7 +54,7 @@ async fn test_selection_duplication() -> anyhow::Result<()> {
             ipsum
             dolor
             "},
-        "CC",
+        "<A-c><A-c>", // NOTE: (slugbyte) copy_selection_on_next_line is A-c
         indoc! {"\
             #(|lo)#rem
             #(|ip)#sum
@@ -97,7 +97,7 @@ async fn test_selection_duplication() -> anyhow::Result<()> {
             #[testitem|]#
             test
             "},
-        "C",
+        "<A-c>", // NOTE: (slugbyte) copy_selection_on_next_line is A-c
         indoc! {"\
             #[testitem|]#
             test
@@ -111,7 +111,7 @@ async fn test_selection_duplication() -> anyhow::Result<()> {
             #[test|]#
             test
             "},
-        "C",
+        "<A-c>", // NOTE: (slugbyte) copy_selection_on_next_line is A-c
         indoc! {"\
             #(test|)#
             #[test|]#
@@ -286,7 +286,7 @@ async fn test_undo_redo() -> anyhow::Result<()> {
     //               if the jumplist were not being updated correctly.
     test((
         "#[|]#",
-        "2[<space><C-s>u<C-o><C-i>",
+        "2[<space><space>Ju{}", // NOTE: (slugbyte) save_selection <space>J, jumplist { / }
         "#[|]#",
         LineFeedHandling::AsIs,
     ))
@@ -303,7 +303,7 @@ async fn test_undo_redo() -> anyhow::Result<()> {
     // * <C-i>       Jump forward to line 1.
     test((
         "#[|]#",
-        "[<space><C-s>kduU<C-o><C-i>",
+        "[<space><space>JkduU{}", // NOTE: (slugbyte) save_selection <space>J, jumplist { / }
         "#[|]#",
         LineFeedHandling::AsIs,
     ))
@@ -1023,7 +1023,8 @@ async fn macro_play_within_macro_record() -> anyhow::Result<()> {
         indoc! {"\
             #[|]#
         "},
-        r#""aQihello<esc>QQ"aqi<space>world<esc>Q%dqi<ret>"#,
+        // NOTE: (slugbyte) macros are z (record) / Z (replay) instead of Q / q
+        r#""azihello<esc>zz"aZi<space>world<esc>z%dZi<ret>"#,
         indoc! {"\
             hello world
             #[|]#"},

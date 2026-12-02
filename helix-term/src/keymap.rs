@@ -508,10 +508,98 @@ mod tests {
             "Mismatch for window mode on `Space-w` and `Ctrl-w`"
         );
         assert_eq!(
-            root.search(&[key!('z')]).unwrap(),
-            root.search(&[key!('Z')]).unwrap(),
-            "Mismatch for view mode on `z` and `Z`"
+            // NOTE: (slugbyte) view menus live on q / Q
+            root.search(&[key!('q')]).unwrap(),
+            root.search(&[key!('Q')]).unwrap(),
+            "Mismatch for view mode on `q` and `Q`"
         );
+    }
+
+    // NOTE: (slugbyte) every fork-specific binding, so upstream syncs can't silently change them
+    #[test]
+    fn slugbyte_keymap() {
+        let keymaps = Keymaps::default().map();
+        let cases: &[(Mode, &str, &str)] = &[
+            (Mode::Normal, "H", "extend_to_first_nonwhitespace"),
+            (Mode::Normal, "L", "extend_to_line_end"),
+            (Mode::Normal, "d", "delete_selection"),
+            (Mode::Normal, "D", "delete_selection_noyank"),
+            (Mode::Normal, "c", "change_selection_noyank"),
+            (Mode::Normal, "C", "change_selection"),
+            (Mode::Normal, "A-c", "copy_selection_on_next_line"),
+            (Mode::Normal, "A-C", "copy_selection_on_prev_line"),
+            (Mode::Normal, "z", "record_macro"),
+            (Mode::Normal, "Z", "replay_macro"),
+            (Mode::Normal, "q c", "align_view_center"),
+            (Mode::Normal, "Q t", "align_view_top"),
+            (Mode::Normal, "Y y", "yank_to_clipboard"),
+            (Mode::Normal, "Y Y", "yank_main_selection_to_clipboard"),
+            (Mode::Normal, "Y p", "paste_clipboard_after"),
+            (Mode::Normal, "Y P", "paste_clipboard_before"),
+            (Mode::Normal, "Y r", "replace_selections_with_clipboard"),
+            (Mode::Normal, "-", "goto_prev_diag"),
+            (Mode::Normal, "_", "goto_next_diag"),
+            (Mode::Normal, "A-=", "trim_selections"),
+            (Mode::Normal, "esc", "unruly_normal_mode_or_keep_primary_selection"),
+            (Mode::Normal, "C-s", "hsplit"),
+            (Mode::Normal, "C-v", "vsplit"),
+            (Mode::Normal, "C-q", "wclose"),
+            (Mode::Normal, "C-o", "wonly"),
+            (Mode::Normal, "C-h", "jump_view_left"),
+            (Mode::Normal, "C-j", "jump_view_down"),
+            (Mode::Normal, "C-k", "jump_view_up"),
+            (Mode::Normal, "C-l", "jump_view_right"),
+            (Mode::Normal, "{", "jump_backward"),
+            (Mode::Normal, "}", "jump_forward"),
+            (Mode::Normal, "space J", "save_selection"),
+            (Mode::Normal, "S-tab", "reverse_selection_contents"),
+            (Mode::Normal, "tab", "flip_selections"),
+            (Mode::Normal, "backspace", "remove_primary_selection"),
+            (Mode::Normal, "C-backspace", "remove_selections"),
+            (Mode::Normal, "C-esc", "keep_selections"),
+            (Mode::Normal, "'", "switch_case"),
+            (Mode::Normal, "@", "select_register"),
+            (Mode::Normal, "C-ins", "yank_main_selection_to_clipboard"),
+            (Mode::Normal, "S-ins", "paste_clipboard_after"),
+            (Mode::Normal, "C-p", "paste_clipboard_after"),
+            (Mode::Normal, ",", "repeat_last_motion"),
+            (Mode::Normal, "M", "match_brackets"),
+            (Mode::Normal, "home", "goto_file_start"),
+            (Mode::Normal, "end", "goto_last_line"),
+            (Mode::Normal, "G", "goto_word"),
+            (Mode::Normal, "R", "hover"),
+            (Mode::Normal, "C-d", "goto_definition"),
+            (Mode::Normal, "C-r", "rename_symbol"),
+            (Mode::Normal, "A-j", "global_search"),
+            (Mode::Normal, "V", "align_view_top"),
+            (Mode::Normal, "A-p", "replace_with_yanked"),
+            (Mode::Normal, "A-left", "select_prev_sibling"),
+            (Mode::Normal, "C-f", "page_cursor_half_down"),
+            (Mode::Normal, "C-b", "page_cursor_half_up"),
+            (Mode::Normal, "C-u", "page_cursor_half_up"),
+            (Mode::Normal, "pagedown", "page_down"),
+            (Mode::Normal, "pageup", "page_up"),
+            (Mode::Select, "H", "extend_to_line_start"),
+            (Mode::Select, "L", "extend_to_line_end"),
+            (Mode::Select, "home", "goto_file_start"),
+            (Mode::Select, "esc", "exit_select_mode"),
+            (Mode::Insert, "C-backspace", "delete_word_backward"),
+            (Mode::Insert, "C-del", "delete_word_forward"),
+        ];
+        for (mode, keys, expected) in cases {
+            let keys: Vec<KeyEvent> = keys
+                .split(' ')
+                .map(|k| k.parse::<KeyEvent>().unwrap())
+                .collect();
+            let found = keymaps.get(mode).unwrap().search(&keys);
+            let name = match found {
+                Some(KeyTrie::MappableCommand(cmd)) => cmd.name().to_string(),
+                other => format!("{other:?}"),
+            };
+            assert_eq!(&name, expected, "{mode:?} {keys:?}");
+        }
+        let normal = keymaps.get(&Mode::Normal).unwrap();
+        assert!(normal.search(&["C-i".parse::<KeyEvent>().unwrap()]).is_none());
     }
 
     #[test]
