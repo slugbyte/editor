@@ -1,3 +1,4 @@
+use std::env;
 use std::fmt::Write;
 use std::io::BufReader;
 use std::ops::{self, Deref};
@@ -882,6 +883,8 @@ pub fn write_all_impl(
         })
         .collect();
 
+    // NOTE: (slugbyte) remember if anything was written so :wa can show an emote
+    let had_saves = !saves.is_empty();
     for (doc_id, target_view) in saves {
         let doc = doc_mut!(cx.editor, &doc_id);
         let view = view_mut!(cx.editor, target_view);
@@ -953,7 +956,120 @@ pub fn write_all_impl(
         bail!("{:?}", errors);
     }
 
+    if had_saves {
+        cx.editor.set_status(random_face());
+    }
+
     Ok(())
+}
+
+// NOTE: (slugbyte) random emote shown in the status line after :wa writes something
+fn random_face() -> &'static str {
+    const FACES: &[&str] = &[
+        "( ˘ ³˘)",
+        "( ˘ ͜ʖ ˘)",
+        "( ͡° ͜ʖ ͡°)",
+        "( ͡°Ĺ̯ ͡° )",
+        "( ͡• ͜ʖ ͡• )",
+        "( ಠ ͜ʖಠ)",
+        "( ಠ ◡ ಠ )",
+        "( •◡•)",
+        "( ∩╹□╹∩)",
+        "( ⊃｡•́‿•̀｡)⊃",
+        "( ◕ω◕✿ )",
+        "( ✿♥‿♥✿)",
+        "( つ ◕o◕ )つ",
+        "( つ´∀｀)つ",
+        "( ＾◡＾)っ ♡",
+        "( ﾉ^ ω ^)ﾉﾟ",
+        "(=^･ｪ･^=)",
+        "(=•́ܫ•̀=)",
+        "(>^_^)>",
+        "(>人<)",
+        "(¬_¬)",
+        "(¬‿¬)",
+        "(´｡• ◡ •｡`)",
+        "(ʘ‿ʘ)",
+        "(˙ ͜ʟ˙)",
+        "(͡•_ ͡• )",
+        "(ง'̀-'́)ง",
+        "(๑>◡<๑)",
+        "(๑•́◡•̀) (•́◡•̀✿)",
+        "(• ε •)",
+        "(••_••)",
+        "(∩ ‿  ∩)",
+        "(≖ ‿ ≖ )",
+        "(≚ ᴗ≚)",
+        "(⊙• ω •⊙)",
+        "(⌐■-‿-■)",
+        "(╯°.°）╯︵( .o.)",
+        "(◉‿◉)",
+        "(◕‿◕)",
+        "(☞ ͡ಥuಥ)☞",
+        "(☞ﾟヮﾟ)☞",
+        "(✿◠‿◠)",
+        "(⺣◡⺣)",
+        "(っ. .ς)",
+        "(っ˘ڡ˘ς)",
+        "(っ∩_∩)っ",
+        "(っ◕‿◕)っ",
+        "(つ>人<)つ",
+        "(つ• ε •)つ",
+        "(つ♥³♥)つ",
+        "(づ ◕‿◕ )づ",
+        "(づ♥♥‿♥♥)づ",
+        "(づ￣ ³￣)づ",
+        "(｡^‿^｡)",
+        "(｡◕ ‿ ◕｡)",
+        "(｡♥‿♥｡)",
+        "(ﾉﾟ0ﾟ)ﾉ",
+        "(ﾐ꒡ᆽ꒡ﾐ)",
+        "(ﾟДﾟ)",
+        "(ﾟヮﾟ)",
+        ":-)",
+        ":っ)",
+        "<(^_^<)",
+        "O(∩_∩)O",
+        "^(=◑ᆽ◑=)^",
+        "o(*ﾟ▽ﾟ*)o",
+        "¯\\_(ツ)_/¯",
+        "Ƹ̵̡Ӝ̵̨̄Ʒ",
+        "ʕ >ᴥ<ʔ",
+        "ʕ •ᴥ•ʔ",
+        "ʕo͜oʔ༄",
+        "ʕʘ̅͜ʘ̅ʔ",
+        "ʕಠ‿ಠʔ",
+        "ʕ•̫͡•ʔ♡ʕ•̫͡•ʔ",
+        "ʕ•ᴥ•ʔ",
+        "ʕっ˘ڡ˘ʔっ",
+        "ԅ(≖◡≖ԅ)",
+        "٩( ^♥ᴗ♥^ )۶",
+        "٩(͡๏̯͡๏)۶",
+        "ಠ_ಠ",
+        "ಥ_ಥ",
+        "ฅ(ﾐᗜᆽᗜﾐ)∫",
+        "༼ つ ◕_◕ ༽つ",
+        "༼つo o༽つ",
+        "༼つx x༽つ",
+        "༼つಠᴗಠ༽つ",
+        "༼つツ ༽つ",
+        "༼つ㋡ ༽つ",
+        "ლ(ಠ_ಠლ)",
+        "₍ᐢ•ﻌ•ᐢ₎",
+        "∩(・ω・)∩",
+        "⊂ (¯ ▽ ¯) ⊃",
+        "⎝ ⏠⏝⏠⎠",
+        "┐_ ㋡ _┌",
+        "╭(°A°`)╮",
+        "【ツ】",
+        "ヅ",
+        "ヽ( ＾Д＾ )ﾉ",
+        "ヾ( ◍’౪`◍)ﾉﾞ♡",
+        "（´ υ｀）",
+        "（͡°͜ʖ͡°）",
+    ];
+
+    FACES[fastrand::usize(..FACES.len())]
 }
 
 fn write_all(cx: &mut compositor::Context, args: Args, event: PromptEvent) -> anyhow::Result<()> {
@@ -2832,6 +2948,99 @@ fn force_move_buffer(
     move_buffer_impl(cx, new_path, MoveBufferOptions { force: true })
 }
 
+// NOTE: (slugbyte) :rename <name> renames the file in place (same directory)
+fn rename_buffer(
+    cx: &mut compositor::Context,
+    args: Args,
+    event: PromptEvent,
+) -> anyhow::Result<()> {
+    if event != PromptEvent::Validate {
+        return Ok(());
+    }
+
+    let doc = doc!(cx.editor);
+    let old_path = doc
+        .path()
+        .map(ToOwned::to_owned)
+        .context("Scratch buffer cannot be renamed. Use :write instead")?;
+    let new_name = args.first().context("new name is required")?;
+
+    if new_name.is_empty() {
+        bail!("new name cannot be empty");
+    }
+
+    if new_name.contains('/') {
+        bail!("new name cannot contain /");
+    }
+
+    let new_path = old_path.with_file_name(new_name);
+
+    if new_path.exists() {
+        bail!("failed to rename: {} already exists", new_path.display());
+    }
+
+    if let Err(err) = cx.editor.move_path(&old_path, new_path.as_ref()) {
+        bail!("Could not rename file: {err}");
+    }
+    Ok(())
+}
+
+// NOTE: (slugbyte) :trash / :delete moves the file to $trash and closes the buffer
+// trash dir: $trash, else ~/.Trash on macOS, else ~/.local/share/Trash/files
+fn trash_buffer(
+    cx: &mut compositor::Context,
+    args: Args,
+    event: PromptEvent,
+) -> anyhow::Result<()> {
+    if event != PromptEvent::Validate {
+        return Ok(());
+    }
+
+    let doc = doc!(cx.editor);
+    let old_path = doc
+        .path()
+        .map(ToOwned::to_owned)
+        .context("Scratch buffer cannot be removed.")?;
+
+    let trash_dir = match env::var("trash") {
+        Ok(dir) => PathBuf::from(dir),
+        Err(_) => {
+            let home = home_dir().unwrap_or_else(|_| PathBuf::from("/tmp"));
+            if cfg!(target_os = "macos") {
+                home.join(".Trash")
+            } else {
+                home.join(".local/share/Trash/files")
+            }
+        }
+    };
+    if !trash_dir.exists() {
+        bail!("trash directory does not exist: {}", trash_dir.display());
+    }
+
+    let now = chrono::Local::now();
+    let file_name = old_path
+        .file_name()
+        .context("buffer path has no filename")?
+        .to_string_lossy();
+
+    let trash_name = format!("trash_helix_{}__{}", now.format("%Y%m%d%H%M%S"), file_name);
+    let trash_path = trash_dir.join(&trash_name);
+
+    if let Err(err) = cx.editor.move_path(&old_path, trash_path.as_ref()) {
+        bail!("Could not move file to trash: {err}");
+    }
+
+    let cwd = env::current_dir().unwrap_or_default();
+    let old_path_relative = old_path.strip_prefix(&cwd).unwrap_or(&old_path);
+    cx.editor.set_status(format!(
+        "trashed: {} -> $trash/{}",
+        old_path_relative.to_string_lossy(),
+        trash_name,
+    ));
+
+    buffer_close(cx, args, event)
+}
+
 fn move_buffer_impl(
     cx: &mut compositor::Context,
     new_path: PathBuf,
@@ -4050,6 +4259,28 @@ pub const TYPABLE_COMMAND_LIST: &[TypableCommand] = &[
         completer: CommandCompleter::positional(&[completers::filename]),
         signature: Signature {
             positionals: (1, Some(1)),
+            ..Signature::DEFAULT
+        },
+    },
+    TypableCommand {
+        name: "rename",
+        aliases: &[],
+        doc: "Rename the current buffer's file in place (same directory).",
+        fun: rename_buffer,
+        completer: CommandCompleter::positional(&[completers::filename]),
+        signature: Signature {
+            positionals: (1, Some(1)),
+            ..Signature::DEFAULT
+        },
+    },
+    TypableCommand {
+        name: "trash",
+        aliases: &["delete"],
+        doc: "Move the current buffer's file to $trash and close the buffer.",
+        fun: trash_buffer,
+        completer: CommandCompleter::none(),
+        signature: Signature {
+            positionals: (0, Some(0)),
             ..Signature::DEFAULT
         },
     },

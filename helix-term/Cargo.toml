@@ -52,6 +52,10 @@ helix-loader = { path = "../helix-loader" }
 
 anyhow = "1"
 
+# NOTE: (slugbyte) used by :trash (timestamp) and :wa (random emote)
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+fastrand = "2"
+
 tokio = { version = "1", features = ["rt", "rt-multi-thread", "io-util", "io-std", "time", "process", "macros", "fs", "parking_lot"] }
 tui = { path = "../helix-tui", package = "helix-tui", default-features = false, features = ["termina", "crossterm"] }
 termina = { workspace = true, features = ["event-stream"] }
