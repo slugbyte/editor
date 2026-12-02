@@ -427,6 +427,7 @@ impl MappableCommand {
         open_below, "Open new line below selection",
         open_above, "Open new line above selection",
         normal_mode, "Enter normal mode",
+        unruly_normal_mode_or_keep_primary_selection, "Enter normal mode (if not Normal) or keep primary selection",
         select_mode, "Enter selection extend mode",
         exit_select_mode, "Exit selection mode",
         goto_definition, "Goto definition",
@@ -1715,6 +1716,8 @@ fn find_char_line_ending_motion(
             Range::point(range.cursor(text)).put_cursor(text, pos, true)
         }
     });
+    // NOTE: (slugbyte) added push_jump to find_char_line_ending_motion
+    push_jump(view, doc);
     doc.set_selection(view.id, selection);
 }
 
@@ -1769,6 +1772,8 @@ fn find_char(cx: &mut Context, direction: Direction, inclusive: bool, extend: bo
                         })
                 });
 
+                // NOTE: (slugbyte) added push_jump to find_char
+                push_jump(view, doc);
                 doc.set_selection(view.id, selection);
             })
         } else {
@@ -5492,6 +5497,14 @@ fn keep_primary_selection(cx: &mut Context) {
 
     let range = doc.selection(view.id).primary();
     doc.set_selection(view.id, Selection::single(range.anchor, range.head));
+}
+
+// NOTE: (slugbyte) esc in normal mode collapses to the primary selection
+fn unruly_normal_mode_or_keep_primary_selection(cx: &mut Context) {
+    if cx.editor.mode() == Mode::Normal {
+        return keep_primary_selection(cx);
+    }
+    normal_mode(cx)
 }
 
 fn remove_primary_selection(cx: &mut Context) {
