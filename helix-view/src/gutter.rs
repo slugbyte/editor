@@ -77,7 +77,7 @@ pub fn diagnostic<'doc>(
                         })
                 });
             diagnostics_on_line.max_by_key(|d| d.severity).map(|d| {
-                write!(out, "●").ok();
+                write!(out, "!").ok(); // NOTE: (slugbyte) was "●"
                 match d.severity {
                     Some(Severity::Error) => error,
                     Some(Severity::Warning) | None => warning,
@@ -122,14 +122,14 @@ pub fn diff<'doc>(
                 }
 
                 let (icon, style) = if hunk.is_pure_insertion() {
-                    ("▍", added)
+                    ("+", added) // NOTE: (slugbyte) was "▍"
                 } else if hunk.is_pure_removal() {
                     if !first_visual_line {
                         return None;
                     }
-                    ("▔", deleted)
+                    ("-", deleted) // NOTE: (slugbyte) was "▔"
                 } else {
-                    ("▍", modified)
+                    ("~", modified) // NOTE: (slugbyte) was "▍"
                 };
 
                 write!(out, "{}", icon).unwrap();
@@ -266,7 +266,8 @@ pub fn breakpoints<'doc>(
                 breakpoint_style
             };
 
-            let sym = if breakpoint.verified { "●" } else { "◯" };
+            // NOTE: (slugbyte) was { "●" } else { "◯" }
+            let sym = if breakpoint.verified { "*" } else { "?" };
             write!(out, "{}", sym).unwrap();
             Some(style)
         },
@@ -302,7 +303,7 @@ fn execution_pause_indicator<'doc>(
                 return None;
             }
 
-            let sym = "▶";
+            let sym = ">"; // NOTE: (slugbyte) was "▶"
             write!(out, "{}", sym).unwrap();
             Some(style)
         },

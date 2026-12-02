@@ -26,10 +26,11 @@ struct Styles {
 impl Styles {
     fn new(theme: &Theme) -> Styles {
         Styles {
-            hint: theme.get("hint.diagnostic.inline"),
-            info: theme.get("info.diagnostic.inline"),
-            warning: theme.get("warning.diagnostic.inline"),
-            error: theme.get("error.diagnostic.inline"),
+            // NOTE: (slugbyte) inline diagnostics use diagnostic.* (upstream: <severity>.diagnostic.inline)
+            hint: theme.get("diagnostic.hint"),
+            info: theme.get("diagnostic.info"),
+            warning: theme.get("diagnostic.warning"),
+            error: theme.get("diagnostic.error"),
         }
     }
 
