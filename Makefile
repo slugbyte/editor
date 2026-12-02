@@ -35,6 +35,13 @@ install-sys: release
 
 install: install-user install-sys
 
+# fetch + build tree-sitter grammars into ./runtime/grammars
+# (cargo run sets CARGO_MANIFEST_DIR, so the repo runtime is used)
 grammar:
-	hx --grammar fetch
-	hx --grammar build
+	cargo run --release -- --grammar fetch
+	cargo run --release -- --grammar build
+
+# point ~/.config/helix/runtime at this repo's runtime so an installed e finds grammars/queries/themes
+runtime-link:
+	mkdir -p ${HOME}/.config/helix
+	ln -sfn ${CURDIR}/runtime ${HOME}/.config/helix/runtime
