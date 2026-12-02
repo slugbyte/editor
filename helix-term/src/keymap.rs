@@ -507,12 +507,6 @@ mod tests {
             root.search(&["C-w".parse::<KeyEvent>().unwrap()]).unwrap(),
             "Mismatch for window mode on `Space-w` and `Ctrl-w`"
         );
-        assert_eq!(
-            // NOTE: (slugbyte) view menus live on q / Q
-            root.search(&[key!('q')]).unwrap(),
-            root.search(&[key!('Q')]).unwrap(),
-            "Mismatch for view mode on `q` and `Q`"
-        );
     }
 
     // NOTE: (slugbyte) every fork-specific binding, so upstream syncs can't silently change them
@@ -526,12 +520,30 @@ mod tests {
             (Mode::Normal, "D", "delete_selection_noyank"),
             (Mode::Normal, "c", "change_selection_noyank"),
             (Mode::Normal, "C", "change_selection"),
-            (Mode::Normal, "A-c", "copy_selection_on_next_line"),
-            (Mode::Normal, "A-C", "copy_selection_on_prev_line"),
+            (Mode::Normal, "A-c", "toggle_comments"),
+            (Mode::Select, "A-c", "toggle_comments"),
+            (Mode::Normal, "A-d", "copy_selection_on_next_line"),
+            (Mode::Normal, "A-D", "copy_selection_on_prev_line"),
+            (Mode::Normal, "A-r", "split_selection_on_newline"),
+            (Mode::Normal, "A-up", "expand_selection"),
+            (Mode::Normal, "A-down", "shrink_selection"),
+            (Mode::Normal, "A-left", "select_prev_sibling"),
+            (Mode::Normal, "A-right", "select_next_sibling"),
+            (Mode::Normal, "A-s", "vsplit"),
+            (Mode::Normal, "A-v", "hsplit"),
+            (Mode::Normal, "A-x", "wclose"),
+            (Mode::Normal, "C-x", "wclose"),
+            (Mode::Normal, "C-w x", "wclose"),
+            (Mode::Normal, "C-w s", "vsplit"),
+            (Mode::Normal, "C-w v", "hsplit"),
+            (Mode::Normal, "C-w n s", "vsplit_new"),
+            (Mode::Normal, "A-o", "wonly"),
+            (Mode::Normal, "A-h", "jump_view_left"),
+            (Mode::Normal, "A-j", "jump_view_down"),
+            (Mode::Normal, "A-k", "jump_view_up"),
+            (Mode::Normal, "A-l", "jump_view_right"),
             (Mode::Normal, "z", "record_macro"),
             (Mode::Normal, "Z", "replay_macro"),
-            (Mode::Normal, "q c", "align_view_center"),
-            (Mode::Normal, "Q t", "align_view_top"),
             (Mode::Normal, "Y y", "yank_to_clipboard"),
             (Mode::Normal, "Y Y", "yank_main_selection_to_clipboard"),
             (Mode::Normal, "Y p", "paste_clipboard_after"),
@@ -539,11 +551,9 @@ mod tests {
             (Mode::Normal, "Y r", "replace_selections_with_clipboard"),
             (Mode::Normal, "-", "goto_prev_diag"),
             (Mode::Normal, "_", "goto_next_diag"),
-            (Mode::Normal, "A-=", "trim_selections"),
             (Mode::Normal, "esc", "unruly_normal_mode_or_keep_primary_selection"),
-            (Mode::Normal, "C-s", "hsplit"),
-            (Mode::Normal, "C-v", "vsplit"),
-            (Mode::Normal, "C-q", "wclose"),
+            (Mode::Normal, "C-s", "vsplit"),
+            (Mode::Normal, "C-v", "hsplit"),
             (Mode::Normal, "C-o", "wonly"),
             (Mode::Normal, "C-h", "jump_view_left"),
             (Mode::Normal, "C-j", "jump_view_down"),
@@ -552,15 +562,13 @@ mod tests {
             (Mode::Normal, "{", "jump_backward"),
             (Mode::Normal, "}", "jump_forward"),
             (Mode::Normal, "space J", "save_selection"),
-            (Mode::Normal, "S-tab", "reverse_selection_contents"),
             (Mode::Normal, "tab", "flip_selections"),
             (Mode::Normal, "backspace", "remove_primary_selection"),
-            (Mode::Normal, "C-backspace", "remove_selections"),
-            (Mode::Normal, "C-esc", "keep_selections"),
             (Mode::Normal, "'", "switch_case"),
-            (Mode::Normal, "@", "select_register"),
-            (Mode::Normal, "C-ins", "yank_main_selection_to_clipboard"),
-            (Mode::Normal, "S-ins", "paste_clipboard_after"),
+            (Mode::Normal, "\"", "select_register"),
+            (Mode::Normal, "@", "align_view_top"),
+            (Mode::Normal, "$", "align_view_center"),
+            (Mode::Normal, "#", "align_view_bottom"),
             (Mode::Normal, "C-p", "paste_clipboard_after"),
             (Mode::Normal, ",", "repeat_last_motion"),
             (Mode::Normal, "M", "match_brackets"),
@@ -570,7 +578,6 @@ mod tests {
             (Mode::Normal, "R", "hover"),
             (Mode::Normal, "C-d", "goto_definition"),
             (Mode::Normal, "C-r", "rename_symbol"),
-            (Mode::Normal, "A-j", "global_search"),
             (Mode::Normal, "V", "align_view_top"),
             (Mode::Normal, "A-p", "replace_with_yanked"),
             (Mode::Normal, "A-left", "select_prev_sibling"),
@@ -600,6 +607,20 @@ mod tests {
         }
         let normal = keymaps.get(&Mode::Normal).unwrap();
         assert!(normal.search(&["C-i".parse::<KeyEvent>().unwrap()]).is_none());
+        assert!(normal.search(&["C-a".parse::<KeyEvent>().unwrap()]).is_none());
+        // keys trimmed from the upstream defaults on purpose
+        for key in [
+            "A-,", "A-minus", "A-_", "S-tab", "A-i", "A-I", "A-n", "A-a", "A-e", "A-b", "A-X",
+            "?", "A-*", "A-u", "A-U", "C-esc", "C-backspace", "A-=", "A-(", "A-)", "A-:",
+            "C-ins", "S-ins", "C-c",
+        ] {
+            let k = key.parse::<KeyEvent>().unwrap();
+            assert!(normal.search(&[k]).is_none(), "{key} should be unbound");
+        }
+        assert!(normal.search(&[key!(' '), key!('G')]).is_none());
+        // no view menu, q / Q are free for config
+        assert!(normal.search(&[key!('q')]).is_none());
+        assert!(normal.search(&[key!('Q')]).is_none());
     }
 
     #[test]

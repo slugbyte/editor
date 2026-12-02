@@ -1162,15 +1162,16 @@ impl<I: 'static + Send + Sync, D: 'static + Send + Sync> Component for Picker<I,
                     return close_fn(self);
                 }
             }
+            // NOTE: (slugbyte) C-s opens side by side, C-v stacked (swapped like the window keys)
             ctrl!('s') => {
                 if let Some(option) = self.selection() {
-                    (self.callback_fn)(ctx, option, Action::HorizontalSplit);
+                    (self.callback_fn)(ctx, option, Action::VerticalSplit);
                 }
                 return close_fn(self);
             }
             ctrl!('v') => {
                 if let Some(option) = self.selection() {
-                    (self.callback_fn)(ctx, option, Action::VerticalSplit);
+                    (self.callback_fn)(ctx, option, Action::HorizontalSplit);
                 }
                 return close_fn(self);
             }

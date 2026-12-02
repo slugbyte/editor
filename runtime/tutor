@@ -142,7 +142,7 @@
 
  1. Exit Helix using :q! as explained before, or open a new
     terminal.
- 2. Open a file in Helix by running: hx FILENAME
+ 2. Open a file in Helix by running: e FILENAME
  3. Make some edits to the file.
  4. Type : to enter Command mode.
  5. Type w or write, and press Enter to save the file.
@@ -318,6 +318,8 @@
 
  The change command deletes the current selection and enters
  Insert mode, so it is a very common shorthand for di.
+ In this keymap c does not yank the text it deletes; use C
+ (Shift-c) to change and yank.
 
  1. Move the cursor to the line marked '-->' below.
  2. Move to the start of an incorrect word and type e to
@@ -328,8 +330,6 @@
 
  --> This paper has heavy words behind it.
      This sentence has incorrect words in it.
-
-
 
 
 =================================================================
@@ -415,8 +415,8 @@
  --> This is an error-free line with words to move around in.
 
  Note: This works the same in Select mode.
- Note: Another related command is Alt-; which flips the direction
-       of the selection (flips the selection's cursor and anchor).
+ Note: Another related command is Tab (or Alt-;) which flips the
+       direction of the selection (flips the cursor and anchor).
 
 
 
@@ -431,6 +431,7 @@
 
  * Type d to delete the entire selection.
    * Type c to delete the selection and enter Insert mode.
+   * Type C to do the same and yank the deleted text.
 
  * Type a number before a motion to repeat it that many times.
 
@@ -441,7 +442,6 @@
    select the next line.
 
  * Type semicolon ( ; ) to collapse selection.
-
 =================================================================
 =                         4.1 UNDOING                           =
 =================================================================
@@ -481,11 +481,11 @@
  --> 1 banana 2 3 4
      1 banana 2 banana 3 banana 4
 
- Note: Whenever you delete or change text, Helix will copy the
-       altered text. Use Alt-d / Alt-c instead to avoid this.
+ Note: d copies the text it deletes. Use D to delete
+       without copying. c never copies; C changes and copies.
  Note: Helix doesn't share the system clipboard by default. Type
-       Space + y / p to yank / paste on the system's clipboard.
-
+       Y y / Y p (or Space y / p) to yank / paste on the system's
+       clipboard. Ctrl-p also pastes from the clipboard.
 =================================================================
 =                     4.3 SEARCHING IN FILE                     =
 =================================================================
@@ -502,9 +502,9 @@
  complex expressions, which you'll learn about in the lesson on
  the select command.
 
- Note: To search backwards, type ? (Shift-/).
- Note: Unlike Vim, ? doesn't change the search direction.
-       N always goes backwards and n always goes forwards.
+ Note: To search for the text you have selected, type * and
+       then use n and N to jump between matches.
+ Note: N always goes backwards and n always goes forwards.
 
 
 
@@ -518,7 +518,7 @@
    * Use Space + y and Space + p to yank / paste on the system
      clipboard.
 
- * Type / to search forward in file, and ? to search backwards.
+ * Type / to search in file, or * to search for the selection.
    * Use n and N to cycle through search matches.
 
 
@@ -534,23 +534,23 @@
 =                     5.1 MULTIPLE CURSORS                      =
 =================================================================
 
- Type C to duplicate the cursor to the next suitable line.
+ Press Alt-d to duplicate the cursor to the next suitable line.
 
  1. Move the cursor to the first line marked '-->' below. Place
     the cursor somewhere past the '-->'.
- 2. Type C to duplicate the cursor to the next suitable line.
+ 2. Press Alt-d to duplicate the cursor to the next suitable line.
     Notice how it skips the line in the middle. Keys you type
     will now affect both cursors.
  3. Use Insert mode to correct the lines. The two cursors will
     fix both lines simultaneously.
- 4. Type , to remove the first cursor.
+ 4. Press Escape to keep only the primary cursor.
 
  --> Fix th two nes at same ime.
  -->
  --> Fix th two nes at same ime.
      Fix these two lines at the same time.
 
- Note: Press Alt-C to do the same above the cursor.
+ Note: Press Alt-D to do the same above the cursor.
 
 =================================================================
 =                    5.2 THE SELECT COMMAND                     =
@@ -566,7 +566,7 @@
  5. You can now type c and change 'apples' to something else,
     like 'oranges'.
  6. Press Escape to exit Insert mode.
- 7. Type , to remove the second cursor.
+ 7. Press Escape again to keep only the primary cursor.
 
  --> I like to eat apples since my favorite fruit is apples.
      I like to eat oranges since my favorite fruit is oranges.
@@ -604,7 +604,7 @@
 
  1. Move the cursor to the first line marked '-->' below. Place
     the cursor on the whitespace just after the arrow.
- 2. Type C four times or 4C.
+ 2. Press Alt-d four times, or type 4 then Alt-d.
  3. Type W to select the numbers and brackets.
  4. Type & to align the words.
 
@@ -622,11 +622,11 @@
 =                 5.5 SPLIT SELECTION INTO LINES                =
 =================================================================
 
- Press Alt-s to split the selection(s) on newlines.
+ Press Alt-r to split the selection(s) on newlines.
 
  1. Move the cursor to the first row of the table below.
  2. Select the entire table with 6x.
- 3. Press Alt-s to split into selections at each line.
+ 3. Press Alt-r to split into selections at each line.
  4. Align the table with &.
 
     | FRUIT   | AMOUNT |
@@ -644,16 +644,16 @@
 =                        CHAPTER 5 RECAP                        =
 =================================================================
 
- * Type C to duplicate the cursor to the next suitable line
-   and Alt-C for previous suitable line.
+ * Press Alt-d to duplicate the cursor to the next suitable line
+   and Alt-D for previous suitable line.
+   * Press Escape to keep only the primary cursor.
 
  * Type s to select all instances of a regex pattern inside
    the current selection.
 
  * Type & to align selections.
 
- * Press Alt-s to split the selection into lines.
-
+ * Press Alt-r to split the selection into lines.
 
 
 
@@ -711,11 +711,11 @@
 =================================================================
 
  Type . to repeat the last insert command.
- Press Alt-. to repeat the last f / t selection.
+ Type , (or Alt-.) to repeat the last f / t selection.
 
  1. Move the cursor to the line marked '-->' below.
  2. Make a change, insertion or appendage and repeat it with . .
- 3. Try using Alt-. with f and t, to select multiple sentences
+ 3. Try using , with f and t, to select multiple sentences
     for instance.
 
  --> This is some text for you to repeat things. You can repeat
@@ -738,7 +738,7 @@
  * Type r to replace selected characters.
 
  * Type . to repeat the last insertion.
-   * Press Alt-. to repeat the last f / t selection.
+   * Type , (or Alt-.) to repeat the last f / t selection.
 
 
 
@@ -754,12 +754,12 @@
 =                  7.1 REPLACE WITH YANKED TEXT                 =
 =================================================================
 
- Type R to replace the selection with previously yanked text.
+ Press Alt-p to replace the selection with previously yanked text.
 
  1. Move the cursor to the line marked '-->' below.
  2. Type w to select "watermelons" and then y to yank it.
  3. Select "oranges" with w.
- 4. Type R to replace "oranges" with "watermelons".
+ 4. Press Alt-p to replace "oranges" with "watermelons".
 
 
  --> I like watermelons because oranges are refreshing.
@@ -817,16 +817,16 @@ lines.
 
 
 =================================================================
-=               7.4 INCREMENTING AND DECREMENTING               =
+=                     7.4 REPLACING NUMBERS                     =
 =================================================================
 
- Press Ctrl-a to increment the number under selection.
- Press Ctrl-x to decrement the number under selection.
+ This keymap has no increment / decrement keys. To fix a
+ number, select its digit and type r with the new digit.
 
  1. Move the cursor to the third line marked '-->' below.
- 2. Move the cursor onto the number 2, then press Ctrl-a.
- 3. Move onto the number 3 on the next line and press Ctrl-a.
- 4. Move onto the number 6 on the last line and press Ctrl-x.
+ 2. Move the cursor onto the number 2, then type r3.
+ 3. Move onto the number 3 on the next line and type r4.
+ 4. Move onto the number 6 on the last line and type r5.
 
  --> 1) First point.
  --> 2) Added point.
@@ -842,14 +842,14 @@ lines.
 =                        CHAPTER 7 RECAP                        =
 =================================================================
 
- * Type R to replace the selection with yanked text.
+ * Press Alt-p to replace the selection with yanked text.
 
  * Type J to join lines in selection.
 
  * Type > and < to indent / unindent lines.
 
- * Press Ctrl-a to increment the selected number.
-   * Press Ctrl-x to decrement the selected number.
+ * Type r and a digit to replace a number.
+
 
 
 
@@ -888,17 +888,17 @@ lines.
 
  Macros are a way to record a set of actions you want to repeat.
  You can also record macros to a specific register (default @).
- Type Q to start recording a macro - you should see a popup at
- the bottom of your screen. Type Q again to stop recording.
- Type q to repeat the macro from register @ (the default).
+ Type z to start recording a macro - you should see a popup at
+ the bottom of your screen. Type z again to stop recording.
+ Type Z to repeat the macro from register @ (the default).
 
  1. Move the cursor to the first line marked '-->' below.
     Ensure your cursor is on the '>' of the arrow.
- 2. Type Q to start recording.
+ 2. Type z to start recording.
  3. Edit the line to look like the bottom one.
- 4. Exit insert and type Q again to stop recording.
+ 4. Exit insert and type z again to stop recording.
  5. Move to the line below and put your cursor on '>' again.
- 6. Type q to repeat the macro.
+ 6. Type Z to repeat the macro.
 
  --> ... sentence doesn't have its first and last ... .
  --> ... sentence doesn't have its first and last ... .
@@ -910,10 +910,10 @@ lines.
 
  * Type " to select a different register.
 
- * Type Q to start and stop recording a macro to a register,
+ * Type z to start and stop recording a macro to a register,
    the default being @.
 
- * Type q to replay a macro from @ or the selected register.
+ * Type Z to replay a macro from @ or the selected register.
 
 
 
@@ -978,15 +978,15 @@ lines.
  searching or jumping to the definition of a function in code. It
  stores these in what's called the jumplist.
 
- Press Ctrl-s to manually save your current position to
+ Type Space J to manually save your current position to
  the jumplist.
 
- Press Ctrl-i ("in") and Ctrl-o ("out") to move forward and
- backwards in the jumplist respectively.
+ Type } and { to move forward and backwards in the jumplist
+ respectively.
 
- 1. Press Ctrl-s somewhere.
+ 1. Type Space J somewhere.
  2. Move far away in the file.
- 3. Press Ctrl-o (just once!) to come back to where you saved.
+ 3. Type { (just once!) to come back to where you saved.
 
 
 
@@ -996,7 +996,7 @@ lines.
 =             9.4 JUMP WITH TWO-CHARACTER LABELS                =
 =================================================================
 
- Type gw to enable the 2-character labels. The start of each word
+ Type G (or gw) to show 2-character labels. The start of each word
  will be replaced by 2 highlighted characters. Type any sequence
  of 2 highlighted characters to jump to the corresponding label,
  or use ESC to drop the labels.
@@ -1005,7 +1005,7 @@ lines.
  in the viewable selection.
 
  1. Move the cursor to the start of the line marked '-->' below.
- 2. Press gw to enable the 2-character labels, and then the two
+ 2. Type G to enable the 2-character labels, and then the two
     characters that replace the two letters 'he' at the start of
     'here' to jump to the corresponding word.
 
@@ -1023,12 +1023,12 @@ lines.
  * Type n / N in Select mode to add selections on each search
    match.
 
- * Press Ctrl-s to save position to the jumplist.
-   * Press Ctrl-i and Ctrl-o to go forward and backward in the
-     jumplist.
+ * Type Space J to save position to the jumplist.
+   * Type } and { to go forward and backward in the jumplist.
 
- * Type gw to enable 2-character labels, and any 2 characters to
+ * Type G to enable 2-character labels, and any 2 characters to
    jump to the corresponding label, or ESC to drop the labels.
+
 
 
 
@@ -1043,13 +1043,13 @@ lines.
  Type ) and ( to cycle the primary selection forward and backward
  through selections respectively.
 
- Press Alt-, to remove the primary selection.
+ Press Backspace to remove the primary selection.
 
  1. Move the cursor to the line marked '-->' below.
  2. Select both lines with xx or 2x.
  3. Type s to select, type "would" and enter.
  4. Use ( and ) to cycle the primary selection and deselect
-    the second "would" with Alt-, .
+    the second "would" with Backspace .
  5. Type c "wood" to change the remaining "would"s to "wood".
 
  --> How much would would a wouldchuck chuck
@@ -1059,32 +1059,10 @@ lines.
        Check the status bar (bottom right) for the active index.
 
 =================================================================
-=             10.2 CYCLING THE CONTENT OF SELECTIONS            =
+=                       10.2 CHANGING CASE                      =
 =================================================================
 
- Press Alt-) and Alt-( to cycle the content of the selections
- forward and backward respectively.
-
- 1. Move the cursor to the line marked '-->' below.
- 2. Select both lines with xx or 2x.
- 3. Type s to select, type "through|water|know" and enter.
- 4. Use Alt-( and Alt-) to cycle the content of the selections.
-
- --> Jumping through the water,
- --> daring to know.
-
-
-
-
-
-
-
-
-=================================================================
-=                     10.3 CHANGING CASE                        =
-=================================================================
-
- Type ~ to switch the case of all selected letters.
+ Type ~ (or ') to switch the case of all selected letters.
  Type ` to set all selected letters to lowercase.
  Press Alt-` to set all selected letters to uppercase.
 
@@ -1103,7 +1081,7 @@ lines.
  --> THIS sentence should ALL BE IN uppercase!
 
 =================================================================
-=                   10.4 SPLITTING SELECTIONS                   =
+=                   10.3 SPLITTING SELECTIONS                   =
 =================================================================
 
  Type S to split each selection on a regex pattern.
@@ -1130,8 +1108,7 @@ letters! that is not good grammar. you can fix this.
 
  * Use ) and ( to cycle the primary selection back and forward
    through selections respectively.
-   * Press Alt-, to remove the primary selection.
-   * Press Alt-) and Alt-( to cycle the content of the selections.
+   * Press Backspace to remove the primary selection.
 
  * Type ~ to alternate case of selected letters.
    * Use ` and Alt-` to set the case of selected letters to
@@ -1146,12 +1123,13 @@ letters! that is not good grammar. you can fix this.
 
 
 
+
 =================================================================
 =                     11.1 COMMENTING A LINE                    =
 =================================================================
 
- Press Ctrl-c to comment the line under your cursor.
- To uncomment the line, press Ctrl-c again.
+ Press Alt-c to comment the line under your cursor.
+ To uncomment the line, press Alt-c again.
 
  1. Move your cursor to the line marked '-->' below.
  2. Now comment the line marked with '-->'.
@@ -1174,7 +1152,7 @@ letters! that is not good grammar. you can fix this.
 
  Using the selections and multi-cursor functionality, you can
  comment multiple lines as long as they are under the selection or
- cursors. To uncomment the lines, press Ctrl-c again.
+ cursors. To uncomment the lines, press Alt-c again.
 
  1. Move your cursor to the line marked with '-->' below.
  2. Now try to select or add more cursors to the other lines marked
@@ -1194,10 +1172,10 @@ letters! that is not good grammar. you can fix this.
 =                       CHAPTER 11 RECAP                        =
 =================================================================
 
- * Use Ctrl-c to comment a line under your cursor. Press Ctrl-c
+ * Use Alt-c to comment a line under your cursor. Press Alt-c
    again to uncomment.
  * To comment multiple lines, use the selections or multi-cursors
-   before typing Ctrl-c. Press Ctrl-c again to uncomment.
+   before typing Alt-c. Press Alt-c again to uncomment.
 
 
 
@@ -1374,14 +1352,14 @@ letters! that is not good grammar. you can fix this.
  a list of available commands.
 
  To open a new empty buffer in a vertical split on the right half
- of your current window, use Ctrl-w nv (i.e., press Ctrl
- and w simultaneously, then press n, followed by v). Your current
+ of your current window, use Ctrl-w ns (i.e., press Ctrl
+ and w simultaneously, then press n, followed by s). Your current
  window will now split in 2 vertically. A new empty buffer split
  will appear on the right half and your cursor will jump to the
  new vertical split.
 
  To create a new empty buffer in a horizontal split, press
- Ctrl-w ns. This action divides your current window into two
+ Ctrl-w nv. This action divides your current window into two
  horizontally, creates a new buffer, and moves your cursor to the
  new horizontal split.
 
@@ -1392,33 +1370,33 @@ letters! that is not good grammar. you can fix this.
 =                CHAPTER 13.2 MOVE BETWEEN SPLITS               =
 =================================================================
 
- Use Ctrl-w k to move to the split above your current split. Use
- Ctrl-w j to move to the split below. Use Ctrl-w h to move to
- the split on the left and Ctrl-w l to move to the split on the
+ Press Ctrl-k to move to the split above your current split.
+ Every Ctrl split key also works with Alt (Alt-s, Alt-h, Alt-x).
+ Press Ctrl-j to move to the split below. Press Ctrl-h to move to
+ the split on the left and Ctrl-l to move to the split on the
  right. To navigate to the next split (in the order they were
  opened), press Ctrl-w w.
 
  You can now do whatever you want in your new buffers and splits.
  Once you are done with using your new buffer split,
- you can close it with Ctrl-w q . Move to the bottom right split
- with Ctrl-w l then Ctrl-w j, then press Ctrl-w q to close this
+ you can close it with Ctrl-x . Move to the bottom right split
+ with Ctrl-l then Ctrl-j, then press Ctrl-x to close this
  specific split.
 
- You can also close all splits except the current one with Ctrl-w o .
- Open a third vertical split with Ctrl-w nv , then move to the
- leftmost split with Ctrl-w h twice, then from inside the split on
- the left press Ctrl-w o to close all except this split.
-
+ You can also close all splits except the current one with Ctrl-o .
+ Open a third vertical split with Ctrl-w ns , then move to the
+ leftmost split with Ctrl-h twice, then from inside the split on
+ the left press Ctrl-o to close all except this split.
 
 =================================================================
 =               CHAPTER 13.3 SPLIT CURRENT BUFFER               =
 =================================================================
 
- Use Ctrl-w s to split the view of the current buffer horizontally
- and Ctrl-w v to split it vertically with the buffer opened in both
- splits.
+ Press Ctrl-v to split the view of the current buffer horizontally
+ and Ctrl-s to split it vertically with the buffer opened in both
+ splits. (Ctrl-w v and Ctrl-w s do the same.)
 
- Close extra splits with Ctrl-w o to return to a single window view.
+ Close extra splits with Ctrl-o to return to a single window view.
 
 
 
@@ -1469,7 +1447,7 @@ letters! that is not good grammar. you can fix this.
  right. After Ctrl-w you can use HJKL to swap with the buffer
  on the left / below / above / on the right.
 
- Move back to the tutor split, and press Ctrl-w o to only keep
+ Move back to the tutor split, and press Ctrl-o to only keep
  this split.
 
 
@@ -1493,7 +1471,7 @@ letters! that is not good grammar. you can fix this.
  is on the right, rather than below, hello1. Press Ctrl-w t to
  transpose back.
 
- Move back to the tutor split and press Ctrl-w o to close all but
+ Move back to the tutor split and press Ctrl-o to close all but
  the tutor window.
 
 
@@ -1510,12 +1488,12 @@ letters! that is not good grammar. you can fix this.
 
  Select any file you like in the file picker. You could open it in
  the current view by pressing enter (do not do this at present).
- But you can also open it in a new split. Press Ctrl-v to open
+ But you can also open it in a new split. Press Ctrl-s to open
  the selected file in a new vertical split. Press space f again,
- select any file you want, and press Ctrl-s to open it in a
+ select any file you want, and press Ctrl-v to open it in a
  horizontal split.
 
- Move back to the tutor split, and press Ctrl-w o to close all
+ Move back to the tutor split, and press Ctrl-o to close all
  splits except this one.
 
 
@@ -1526,16 +1504,16 @@ letters! that is not good grammar. you can fix this.
 
  Splits can be used to display either the same buffer several times
  or several buffers. To access the main windows and splits commands,
- press Ctrl-w . You can move between splits with Ctrl-w hjkl ,
- you can close a split with Ctrl-w q , and you can close all but
- the present split with Ctrl-w o .
+ press Ctrl-w . You can move between splits with Ctrl-h/j/k/l ,
+ split with Ctrl-s / Ctrl-v , close a split with Ctrl-x , and
+ close all but the present split with Ctrl-o .
 
  Splits can also be opened by using the :vs FILENAME and
  :hs FILENAME commands.
 
  Splits can also be used directly from the file pickers, by using
- Ctrl-v to open the file selected in a new vertical split, and
- Ctrl-s in a horizontal split.
+ Ctrl-s to open the file selected in a new vertical split, and
+ Ctrl-v in a horizontal split.
 
 
 

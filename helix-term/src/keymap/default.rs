@@ -79,39 +79,34 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
 
         // NOTE: (slugbyte) D deletes without yanking; c changes without yanking, C yanks
         "d" => delete_selection,
-        "D" | "A-d" => delete_selection_noyank,
+        "D" => delete_selection_noyank,
         "c" => change_selection_noyank,
         "C" => change_selection,
 
         // NOTE: (slugbyte) copy-selection moved from C / A-C (C is now change)
-        "A-c" => copy_selection_on_next_line,
-        "A-C" => copy_selection_on_prev_line,
+        // NOTE: (slugbyte) A-c comments, duplicate selection lives on A-d / A-D
+        "A-c" => toggle_comments,
+        "A-d" => copy_selection_on_next_line,
+        "A-D" => copy_selection_on_prev_line,
 
 
         "s" => select_regex,
-        "A-s" => split_selection_on_newline,
-        "A-minus" => merge_selections,
-        "A-_" => merge_consecutive_selections,
+        // NOTE: (slugbyte) A-s is vsplit, split on newline moved to A-r ("rows")
+        "A-r" => split_selection_on_newline,
         "S" => split_selection,
         ";" => collapse_selection,
-        // NOTE: (slugbyte) tab flips, S-tab reverses contents
+        // NOTE: (slugbyte) tab flips the selection
         "tab" | "A-;" => flip_selections,
-        "S-tab" => reverse_selection_contents,
-        "A-o" | "A-up" => expand_selection,
-        "A-i" | "A-down" => shrink_selection,
-        "A-I" | "A-S-down" => select_all_children,
+        "A-up" => expand_selection,
+        "A-down" => shrink_selection,
         // NOTE: (slugbyte) A-p is replace_with_yanked (workman), prev sibling stays on A-left
         "A-left" => select_prev_sibling,
         "A-p" => replace_with_yanked,
-        "A-n" | "A-right" => select_next_sibling,
-        "A-e" => move_parent_node_end,
-        "A-b" => move_parent_node_start,
-        "A-a" => select_all_siblings,
+        "A-right" => select_next_sibling,
 
         "%" => select_all,
         "x" => extend_line_below,
         "X" => extend_to_line_bounds,
-        "A-x" => shrink_to_line_bounds,
 
         "M" => match_brackets,
         "m" => { "Match"
@@ -154,16 +149,12 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
         },
 
         "/" => search,
-        "?" => rsearch,
         "n" => search_next,
         "N" => search_prev,
         "*" => search_selection_detect_word_boundaries,
-        "A-*" => search_selection,
 
         "u" => undo,
         "U" => redo,
-        "A-u" => earlier,
-        "A-U" => later,
 
         "y" => yank,
         // yank_all
@@ -176,8 +167,7 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
         "Z" => replay_macro,
 
         // NOTE: (slugbyte) clipboard menu (was K "Kopy" on workman)
-        "C-ins" => yank_main_selection_to_clipboard,
-        "C-p" | "S-ins" => paste_clipboard_after,
+        "C-p" => paste_clipboard_after,
         "Y" => { "Clipboard"
             "y" => yank_to_clipboard,
             "Y" => yank_main_selection_to_clipboard,
@@ -191,27 +181,20 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
         "=" => format_selections,
         "J" => join_selections,
         "A-J" => join_selections_space,
-        // NOTE: (slugbyte) C-esc / backspace / C-backspace selection shortcuts from workman
-        "K" | "C-esc" => keep_selections,
-        "A-K" | "C-backspace" => remove_selections,
+        // NOTE: (slugbyte) backspace drops the primary selection (workman habit)
+        "K" => keep_selections,
+        "A-K" => remove_selections,
 
-        "A-," | "backspace" => remove_primary_selection,
-
-        // "q" => record_macro,
-        // "Q" => replay_macro,
+        "backspace" => remove_primary_selection,
 
         "&" => align_selections,
         // NOTE: (slugbyte) - / _ jump to prev / next diagnostic; trim moved from _ to A-=
         "-" => goto_prev_diag,
         "_" => goto_next_diag,
-        "A-=" => trim_selections,
 
         "(" => rotate_selections_backward,
         ")" => rotate_selections_forward,
-        "A-(" => rotate_selection_contents_backward,
-        "A-)" => rotate_selection_contents_forward,
 
-        "A-:" => ensure_selections_forward,
 
         // NOTE: (slugbyte) esc in normal mode collapses to the primary selection
         "esc" => unruly_normal_mode_or_keep_primary_selection,
@@ -223,17 +206,16 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
         // NOTE: (slugbyte) C-d is goto definition (C-f / pagedown still page down)
         "C-d" => goto_definition,
         "C-r" => rename_symbol,
-        "A-j" => global_search,
         "V" => align_view_top,
 
         "C-w" => { "Window"
             "C-w" | "w" => rotate_view,
-            "C-s" | "s" => hsplit,
-            "C-v" | "v" => vsplit,
+            "C-s" | "s" => vsplit,
+            "C-v" | "v" => hsplit,
             "C-t" | "t" => transpose_view,
             "f" => goto_file_hsplit,
             "F" => goto_file_vsplit,
-            "C-q" | "q" => wclose,
+            "C-x" | "x" | "q" => wclose,
             "C-o" | "o" => wonly,
             "C-h" | "h" | "left" => jump_view_left,
             "C-j" | "j" | "down" => jump_view_down,
@@ -244,25 +226,24 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
             "H" => swap_view_left,
             "J" => swap_view_down,
             "n" => { "New split scratch buffer"
-                "C-s" | "s" => hsplit_new,
-                "C-v" | "v" => vsplit_new,
+                "C-s" | "s" => vsplit_new,
+                "C-v" | "v" => hsplit_new,
             },
         },
 
-        // move under <space>c
-        "C-c" => toggle_comments,
 
         // z family for save/restore/combine from/to sels from register
 
-        // NOTE: (slugbyte) window keys without the C-w prefix, same letters as the C-w menu
-        "C-s" => hsplit,
-        "C-v" => vsplit,
-        "C-q" => wclose,
-        "C-o" => wonly,
-        "C-h" => jump_view_left,
-        "C-j" => jump_view_down,
-        "C-k" => jump_view_up,
-        "C-l" => jump_view_right,
+        // NOTE: (slugbyte) window keys without the C-w prefix, same letters as the C-w menu,
+        // on both ctrl and alt; x closes; s splits side by side, v stacks (swapped from upstream)
+        "C-s" | "A-s" => vsplit,
+        "C-v" | "A-v" => hsplit,
+        "C-x" | "A-x" => wclose,
+        "C-o" | "A-o" => wonly,
+        "C-h" | "A-h" => jump_view_left,
+        "C-j" | "A-j" => jump_view_down,
+        "C-k" | "A-k" => jump_view_up,
+        "C-l" | "A-l" => jump_view_right,
 
         // NOTE: (slugbyte) jumplist on { / } (C-o is wonly now, save_selection is space J)
         "{" => jump_backward,
@@ -283,35 +264,15 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
             "g" => changed_file_picker,
             "a" => code_action,
             "'" => last_picker,
-            "G" => { "Debug (experimental)" sticky=true
-                "l" => dap_launch,
-                "r" => dap_restart,
-                "b" => dap_toggle_breakpoint,
-                "c" => dap_continue,
-                "h" => dap_pause,
-                "i" => dap_step_in,
-                "o" => dap_step_out,
-                "n" => dap_next,
-                "v" => dap_variables,
-                "t" => dap_terminate,
-                "C-c" => dap_edit_condition,
-                "C-l" => dap_edit_log,
-                "s" => { "Switch"
-                    "t" => dap_switch_thread,
-                    "f" => dap_switch_stack_frame,
-                    // sl, sb
-                },
-                "e" => dap_enable_exceptions,
-                "E" => dap_disable_exceptions,
-            },
+            // NOTE: (slugbyte) no debug (dap) menu
             "w" => { "Window"
                 "C-w" | "w" => rotate_view,
-                "C-s" | "s" => hsplit,
-                "C-v" | "v" => vsplit,
+                "C-s" | "s" => vsplit,
+                "C-v" | "v" => hsplit,
                 "C-t" | "t" => transpose_view,
                 "f" => goto_file_hsplit,
                 "F" => goto_file_vsplit,
-                "C-q" | "q" => wclose,
+                "C-x" | "x" | "q" => wclose,
                 "C-o" | "o" => wonly,
                 "C-h" | "h" | "left" => jump_view_left,
                 "C-j" | "j" | "down" => jump_view_down,
@@ -322,8 +283,8 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
                 "K" => swap_view_up,
                 "L" => swap_view_right,
                 "n" => { "New split scratch buffer"
-                    "C-s" | "s" => hsplit_new,
-                    "C-v" | "v" => vsplit_new,
+                    "C-s" | "s" => vsplit_new,
+                    "C-v" | "v" => hsplit_new,
                 },
             },
             "y" => yank_to_clipboard,
@@ -340,52 +301,20 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
             "A-c" => toggle_line_comments,
             "?" => command_palette,
         },
-        // NOTE: (slugbyte) view menus moved from z / Z to q / Q
-        "q" => { "View"
-            "q" | "z" | "c" => align_view_center,
-            "t" => align_view_top,
-            "b" => align_view_bottom,
-            "m" => align_view_middle,
-            "k" | "up" => scroll_up,
-            "j" | "down" => scroll_down,
-            "pageup" => page_up,
-            "pagedown" => page_down,
-            "C-b" | "C-u" | "backspace" => page_cursor_half_up,
-            "C-f" | "C-d" | "space" => page_cursor_half_down,
+        // NOTE: (slugbyte) no view menu: z / Z are macros, q / Q are left free for config (:wa / :qa)
 
-            "/" => search,
-            "?" => rsearch,
-            "n" => search_next,
-            "N" => search_prev,
-        },
-        "Q" => { "View" sticky=true
-            "q" | "z" | "c" => align_view_center,
-            "t" => align_view_top,
-            "b" => align_view_bottom,
-            "m" => align_view_middle,
-            "k" | "up" => scroll_up,
-            "j" | "down" => scroll_down,
-            "pageup" => page_up,
-            "pagedown" => page_down,
-            "C-b" | "C-u" | "backspace" => page_cursor_half_up,
-            "C-f" | "C-d" | "space" => page_cursor_half_down,
-
-            "/" => search,
-            "?" => rsearch,
-            "n" => search_next,
-            "N" => search_prev,
-        },
-
-        "\"" | "@" => select_register,
+        "\"" => select_register,
+        // NOTE: (slugbyte) view alignment on shift-2 / 3 / 4: @ top, $ center, # bottom
+        "@" => align_view_top,
+        "$" => align_view_center,
+        "#" => align_view_bottom,
         "|" => shell_pipe,
         "A-|" => shell_pipe_to,
         "!" => shell_insert_output,
         "A-!" => shell_append_output,
-        "$" => shell_keep_pipe,
         "C-z" => suspend,
 
-        "C-a" => increment,
-        "C-x" => decrement,
+        // NOTE: (slugbyte) no increment / decrement (C-x closes the window)
     });
     let mut select = normal.clone();
     select.merge_nodes(keymap!({ "Select mode"
@@ -402,9 +331,6 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
         "W" => extend_next_long_word_start,
         "B" => extend_prev_long_word_start,
         "E" => extend_next_long_word_end,
-
-        "A-e" => extend_parent_node_end,
-        "A-b" => extend_parent_node_start,
 
         "n" => extend_search_next,
         "N" => extend_search_prev,

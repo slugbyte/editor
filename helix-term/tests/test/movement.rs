@@ -792,7 +792,7 @@ async fn tree_sitter_motions_work_across_injections() -> anyhow::Result<()> {
         AppBuilder::new().with_file("foo.html", None),
         (
             "<script>let #[|x]# = 1;</script>",
-            "<A-o>",
+            "<A-up>",
             "<script>let #[|x = 1]#;</script>",
         ),
     )
@@ -804,7 +804,7 @@ async fn tree_sitter_motions_work_across_injections() -> anyhow::Result<()> {
         AppBuilder::new().with_file("foo.html", None),
         (
             "<script>#[|let x = 1;]#</script>",
-            "<A-o>",
+            "<A-up>",
             "#[|<script>let x = 1;</script>]#",
         ),
     )
@@ -814,7 +814,7 @@ async fn tree_sitter_motions_work_across_injections() -> anyhow::Result<()> {
         AppBuilder::new().with_file("foo.html", None),
         (
             "<script>let #[|x = 1]#;</script>",
-            "<A-i>",
+            "<A-down>",
             "<script>let #[|x]# = 1;</script>",
         ),
     )
@@ -824,7 +824,7 @@ async fn tree_sitter_motions_work_across_injections() -> anyhow::Result<()> {
         AppBuilder::new().with_file("foo.html", None),
         (
             "<script>let #[|x]# = 1;</script>",
-            "<A-n>",
+            "<A-right>",
             "<script>let x #[=|]# 1;</script>",
         ),
     )
@@ -887,7 +887,7 @@ async fn shrink_selection_after_edit() -> anyhow::Result<()> {
         AppBuilder::new().with_file("foo.rs", None),
         (
             "let x = foo(#[b|]#ar);\n",
-            "<A-o>ggIzzzz<esc>%<A-i>",
+            "<A-up>ggIzzzz<esc>%<A-down>",
             "#[zzzzlet x = foo(bar);|]#\n",
         ),
     )

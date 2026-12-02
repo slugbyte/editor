@@ -38,7 +38,7 @@ async fn test_selection_duplication() -> anyhow::Result<()> {
             ipsum
             dolor
             "},
-        "<A-c><A-c>", // NOTE: (slugbyte) copy_selection_on_next_line is A-c
+        "<A-d><A-d>", // NOTE: (slugbyte) copy_selection_on_next_line is A-d
         indoc! {"\
             #(lo|)#rem
             #(ip|)#sum
@@ -54,7 +54,7 @@ async fn test_selection_duplication() -> anyhow::Result<()> {
             ipsum
             dolor
             "},
-        "<A-c><A-c>", // NOTE: (slugbyte) copy_selection_on_next_line is A-c
+        "<A-d><A-d>", // NOTE: (slugbyte) copy_selection_on_next_line is A-d
         indoc! {"\
             #(|lo)#rem
             #(|ip)#sum
@@ -69,7 +69,7 @@ async fn test_selection_duplication() -> anyhow::Result<()> {
             test
             #[testitem|]#
             "},
-        "<A-C>",
+        "<A-D>", // NOTE: (slugbyte) copy_selection_on_prev_line is A-D
         indoc! {"\
             test
             #[testitem|]#
@@ -83,7 +83,7 @@ async fn test_selection_duplication() -> anyhow::Result<()> {
             test
             #[test|]#
             "},
-        "<A-C>",
+        "<A-D>", // NOTE: (slugbyte) copy_selection_on_prev_line is A-D
         indoc! {"\
             #[test|]#
             #(test|)#
@@ -97,7 +97,7 @@ async fn test_selection_duplication() -> anyhow::Result<()> {
             #[testitem|]#
             test
             "},
-        "<A-c>", // NOTE: (slugbyte) copy_selection_on_next_line is A-c
+        "<A-d>", // NOTE: (slugbyte) copy_selection_on_next_line is A-d
         indoc! {"\
             #[testitem|]#
             test
@@ -111,7 +111,7 @@ async fn test_selection_duplication() -> anyhow::Result<()> {
             #[test|]#
             test
             "},
-        "<A-c>", // NOTE: (slugbyte) copy_selection_on_next_line is A-c
+        "<A-d>", // NOTE: (slugbyte) copy_selection_on_next_line is A-d
         indoc! {"\
             #(test|)#
             #[test|]#
@@ -147,7 +147,7 @@ async fn test_goto_file_impl() -> anyhow::Result<()> {
     // Multiple selection
     test_key_sequence(
         &mut AppBuilder::new().with_file(file.path(), None).build()?,
-        Some("ione.js<ret>two.js<esc>%<A-s>gf"),
+        Some("ione.js<ret>two.js<esc>%<A-r>gf"),
         Some(&|app| {
             assert_eq!(2, match_paths(app, vec!["one.js", "two.js"]));
         }),
@@ -447,7 +447,7 @@ async fn test_try_restore_indent() -> anyhow::Result<()> {
     let file = temp_file_with_contents("  foo\na bar\n")?;
     test_key_sequence(
         &mut AppBuilder::new().with_file(file.path(), None).build()?,
-        Some("jl<A-C>o<C-u><esc>"),
+        Some("jl<A-D>o<C-u><esc>"),
         None,
         false,
     )
@@ -511,7 +511,7 @@ async fn test_insert_with_indent() -> anyhow::Result<()> {
     // insert_at_line_start
     test((
         INPUT,
-        ":lang rust<ret>%<A-s>I",
+        ":lang rust<ret>%<A-r>I",
         indoc! { "
             #[f|]#n foo() {
                 #(i|)#f let Some(_) = None {
@@ -531,7 +531,7 @@ async fn test_insert_with_indent() -> anyhow::Result<()> {
     // insert_at_line_end
     test((
         INPUT,
-        ":lang rust<ret>%<A-s>A",
+        ":lang rust<ret>%<A-r>A",
         indoc! { "
             fn foo() {#[\n|]#
                 if let Some(_) = None {#(\n|)#
@@ -859,7 +859,7 @@ async fn test_toggle_comments_inside_comment_injection() -> anyhow::Result<()> {
         indoc! {"\
             // #[a|]#bc
         "},
-        ":lang rust<ret><C-c>",
+        ":lang rust<ret><A-c>",
         indoc! {"\
             #[a|]#bc
         "},
@@ -873,7 +873,7 @@ async fn test_toggle_comments_inside_comment_injection() -> anyhow::Result<()> {
         indoc! {"\
             /// #[a|]#bc
         "},
-        ":lang rust<ret><C-c>",
+        ":lang rust<ret><A-c>",
         indoc! {"\
             #[a|]#bc
         "},
@@ -885,7 +885,7 @@ async fn test_toggle_comments_inside_comment_injection() -> anyhow::Result<()> {
         indoc! {"\
             //! #[a|]#bc
         "},
-        ":lang rust<ret><C-c>",
+        ":lang rust<ret><A-c>",
         indoc! {"\
             #[a|]#bc
         "},
@@ -898,7 +898,7 @@ async fn test_toggle_comments_inside_comment_injection() -> anyhow::Result<()> {
         indoc! {"\
             #[l|]#et x = 5;
         "},
-        ":lang rust<ret><C-c>",
+        ":lang rust<ret><A-c>",
         indoc! {"\
             // #[l|]#et x = 5;
         "},

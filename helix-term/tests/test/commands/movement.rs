@@ -15,7 +15,7 @@ async fn test_move_parent_node_end() -> anyhow::Result<()> {
                     }
                 }
             "##},
-            "<A-e>",
+            "<space>?move_parent_node_end<ret>",
             indoc! {"\
                 fn foo() {
                     let result = if true {
@@ -36,7 +36,7 @@ async fn test_move_parent_node_end() -> anyhow::Result<()> {
                     }
                 }
             "},
-            "<A-e>",
+            "<space>?move_parent_node_end<ret>",
             indoc! {"\
                 fn foo() {
                     let result = if true {
@@ -58,7 +58,7 @@ async fn test_move_parent_node_end() -> anyhow::Result<()> {
                     }
                 }
             "##},
-            "v<A-e><A-e>",
+            "v<space>?extend_parent_node_end<ret><space>?extend_parent_node_end<ret>",
             indoc! {"\
                 fn foo() {
                     let result = if true {
@@ -93,7 +93,7 @@ async fn test_move_parent_node_start() -> anyhow::Result<()> {
                     }
                 }
             "##},
-            "<A-b>",
+            "<space>?move_parent_node_start<ret>",
             indoc! {"\
                 fn foo() {
                     let result = if true {
@@ -114,7 +114,7 @@ async fn test_move_parent_node_start() -> anyhow::Result<()> {
                     }
                 }
             "},
-            "<A-b>",
+            "<space>?move_parent_node_start<ret>",
             indoc! {"\
                 fn foo() {
                     let result = if true {
@@ -135,7 +135,7 @@ async fn test_move_parent_node_start() -> anyhow::Result<()> {
                     }
                 }
             "},
-            "<A-b>",
+            "<space>?move_parent_node_start<ret>",
             indoc! {"\
                 fn foo() {
                     let result = if true {
@@ -157,7 +157,7 @@ async fn test_move_parent_node_start() -> anyhow::Result<()> {
                     }
                 }
             "##},
-            "v<A-b><A-b>",
+            "v<space>?extend_parent_node_start<ret><space>?extend_parent_node_start<ret>",
             indoc! {"\
                 fn foo() {
                     let result = if true {
@@ -178,7 +178,7 @@ async fn test_move_parent_node_start() -> anyhow::Result<()> {
                     }
                 }
             "##},
-            "v<A-b><A-b><A-b>",
+            "v<space>?extend_parent_node_start<ret><space>?extend_parent_node_start<ret><space>?extend_parent_node_start<ret>",
             indoc! {"\
                 fn foo() {
                     let result = if true {
@@ -459,7 +459,7 @@ async fn select_all_siblings() -> anyhow::Result<()> {
             indoc! {r##"
                 let foo = bar(#[a|]#, b, c);
             "##},
-            "<A-a>",
+            "<space>?select_all_siblings<ret>",
             indoc! {r##"
                 let foo = bar(#[a|]#, #(b|)#, #(c|)#);
             "##},
@@ -474,7 +474,7 @@ async fn select_all_siblings() -> anyhow::Result<()> {
                     5,
                 ];
             "##},
-            "<A-a>",
+            "<space>?select_all_siblings<ret>",
             indoc! {r##"
                 let a = [
                     #[1|]#,
@@ -496,7 +496,7 @@ async fn select_all_siblings() -> anyhow::Result<()> {
                     5,
                 ];
             "##},
-            "<A-a>",
+            "<space>?select_all_siblings<ret>",
             indoc! {r##"
                 let a = [
                     #[|1]#,
@@ -518,7 +518,7 @@ async fn select_all_siblings() -> anyhow::Result<()> {
                     #(5|)#,
                 ];
             "##},
-            "<A-a>",
+            "<space>?select_all_siblings<ret>",
             indoc! {r##"
                 let a = [
                     #[1|]#,
@@ -548,7 +548,7 @@ async fn select_all_siblings() -> anyhow::Result<()> {
                     "five",
                 ];
             "##},
-            "<A-a>",
+            "<space>?select_all_siblings<ret>",
             indoc! {r##"
                 let a = [
                     #[1|]#,
@@ -582,7 +582,7 @@ async fn select_all_siblings() -> anyhow::Result<()> {
                     5,
                 ];
             "##},
-            "<A-a>",
+            "<space>?select_all_siblings<ret>",
             indoc! {r##"
                 let #(a|)# = #[[
                     1,
@@ -610,7 +610,7 @@ async fn select_all_children() -> anyhow::Result<()> {
             indoc! {r##"
                 let foo = bar#[(a, b, c)|]#;
             "##},
-            "<A-I>",
+            "<space>?select_all_children<ret>",
             indoc! {r##"
                 let foo = bar(#[a|]#, #(b|)#, #(c|)#);
             "##},
@@ -625,7 +625,7 @@ async fn select_all_children() -> anyhow::Result<()> {
                     5,
                 ]|]#;
             "##},
-            "<A-I>",
+            "<space>?select_all_children<ret>",
             indoc! {r##"
                 let a = [
                     #[1|]#,
@@ -647,7 +647,7 @@ async fn select_all_children() -> anyhow::Result<()> {
                     5,
                 ]]#;
             "##},
-            "<A-I>",
+            "<space>?select_all_children<ret>",
             indoc! {r##"
                 let a = [
                     #[|1]#,
@@ -669,7 +669,7 @@ async fn select_all_children() -> anyhow::Result<()> {
                     #(5|)#,
                 ];
             "##},
-            "<A-I>",
+            "<space>?select_all_children<ret>",
             indoc! {r##"
                 let a = [
                     #[1|]#,
@@ -699,7 +699,7 @@ async fn select_all_children() -> anyhow::Result<()> {
                     "five",
                 ]|)#;
             "##},
-            "<A-I>",
+            "<space>?select_all_children<ret>",
             indoc! {r##"
                 let a = [
                     #[|1]#,
@@ -737,7 +737,7 @@ async fn test_select_next_sibling() -> anyhow::Result<()> {
                 fn dec(x: usize) -> usize { x - 1 }
                 fn ident(x: usize) -> usize { x }
             "##},
-            "<A-n>",
+            "<A-right>",
             indoc! {r##"
                 fn inc(x: usize) -> usize { x + 1 }
                 #[fn dec(x: usize) -> usize { x - 1 }|]#
@@ -751,7 +751,7 @@ async fn test_select_next_sibling() -> anyhow::Result<()> {
                 fn dec(x: usize) -> usize { x - 1 }
                 fn ident(x: usize) -> usize { x }
             "##},
-            "<A-n><A-;><A-n>",
+            "<A-right><A-;><A-right>",
             indoc! {r##"
                 fn inc(x: usize) -> usize { x + 1 }
                 fn dec(x: usize) -> usize { x - 1 }
