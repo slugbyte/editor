@@ -3,6 +3,12 @@
 
 ![A screenshot of helix with the lackluster theme](./screenshot.png)
 
+## qwerty cheatsheet
+![e qwerty keymap normal mode cheatsheet](./slugbyte/cheatsheet/cheatsheet-keyboard.png)
+![e qwerty keymap menus alt and insert cheatsheet](./slugbyte/cheatsheet/cheatsheet-menus.png)
+
+> regenerate with `python3 slugbyte/cheatsheet/build.py` after changing the keymap
+
 ## CONSTRUCTION
 I'm still making tweeks so its not exactly stable yet.
 
