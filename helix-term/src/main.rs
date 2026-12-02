@@ -33,12 +33,10 @@ async fn main_impl() -> Result<i32> {
     if args.display_help {
         print!(
             "\
-{} {}
-{}
-{}
+e {}
 
 USAGE:
-    hx [FLAGS] [files]...
+    e [FLAGS] [files]...
 
 ARGS:
     <files>...    Set the input file to use, position can also be specified via file[:row[:col]]
@@ -64,17 +62,16 @@ FLAGS:
     +[N]                           Open the first given file at line number N, or the last line, if
                                    N is not specified.
 ",
-            env!("CARGO_PKG_NAME"),
+            // NOTE: (slugbyte) help header is just "e <version>"
             VERSION_AND_GIT_HASH,
-            env!("CARGO_PKG_AUTHORS"),
-            env!("CARGO_PKG_DESCRIPTION"),
             helix_loader::default_log_file().display(),
         );
         std::process::exit(0);
     }
 
     if args.display_version {
-        println!("helix {}", VERSION_AND_GIT_HASH);
+        // NOTE: (slugbyte) changed this to e + version_and_git_hash
+        println!("e {}", VERSION_AND_GIT_HASH);
         std::process::exit(0);
     }
 
