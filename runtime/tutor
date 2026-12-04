@@ -483,9 +483,9 @@
 
  Note: d copies the text it deletes. Use D to delete
        without copying. c never copies; C changes and copies.
- Note: Helix doesn't share the system clipboard by default. Type
-       Y y / Y p (or Space y / p) to yank / paste on the system's
-       clipboard. Ctrl-p also pastes from the clipboard.
+ Note: y / p use Helix's own register, not the system clipboard.
+       Ctrl-y / Ctrl-p yank / paste on the system clipboard
+       (Y y / Y p and Space y / p do the same).
 =================================================================
 =                     4.3 SEARCHING IN FILE                     =
 =================================================================
@@ -515,7 +515,7 @@
  * Type u to undo. Type U to redo.
 
  * Type y to yank (copy) text and p to paste.
-   * Use Space + y and Space + p to yank / paste on the system
+   * Use Ctrl-y and Ctrl-p to yank / paste on the system
      clipboard.
 
  * Type / to search in file, or * to search for the selection.
@@ -1913,8 +1913,8 @@ letters! that is not good grammar. you can fix this.
  --> red blue yellow
      red green red
 
- Note: Y opens the clipboard menu: Y y yank, Y p / Y P paste,
-       Y r replace. Ctrl-p pastes the clipboard too.
+ Note: Ctrl-y / Ctrl-p yank / paste the system clipboard. The Y
+       menu has the rest: Y Y main only, Y P before, Y r replace.
 
 =================================================================
 =                      17.2 SHELL COMMANDS                      =
@@ -1948,6 +1948,7 @@ letters! that is not good grammar. you can fix this.
    Ctrl-u      delete back to the start of the line
    Ctrl-k      delete to the end of the line
    Ctrl-r      insert a register, Ctrl-r " pastes the yank
+   Ctrl-p      paste the system clipboard at the cursor
    Ctrl-x      open the completion menu
    Ctrl-s      save an undo point, so u undoes less at once
    Shift-Tab   insert a real tab character
@@ -1958,7 +1959,6 @@ letters! that is not good grammar. you can fix this.
 
  --> This line ends with some junk junk junk
      This line ends with some text.
-
  Note: Your config's [keys.insert] can rebind these keys.
 =================================================================
 =                 17.4 COMMAND MODE AND SETTINGS                =
@@ -2009,14 +2009,14 @@ letters! that is not good grammar. you can fix this.
 =================================================================
 
  * d and C yank, D and c do not. Alt-p replaces with the
-   yank. Y opens the clipboard menu, Ctrl-p pastes from it.
+   yank. Ctrl-y / Ctrl-p yank / paste the system clipboard.
 
  * | pipes selections through a shell command, ! inserts its
    output, Alt-! appends it, :sh shows it.
 
  * In Insert mode: Ctrl-w / Ctrl-Del delete words, Ctrl-u
    deletes to the line start, Ctrl-r inserts a register,
-   Ctrl-x completes, Ctrl-s saves an undo point.
+   Ctrl-p pastes the clipboard, Ctrl-x completes.
 
  * In Command mode: Tab completes, Up / Down walk history.
    :set :toggle :theme :config-open :config-reload :log-open

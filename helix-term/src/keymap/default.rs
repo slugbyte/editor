@@ -168,6 +168,8 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
 
         // NOTE: (slugbyte) clipboard menu (was K "Kopy" on workman)
         "C-p" => paste_clipboard_after,
+        // NOTE: (slugbyte) C-y / C-p are the clipboard pair (C-y yanks every selection, like Y y)
+        "C-y" => yank_to_clipboard,
         "Y" => { "Clipboard"
             "y" => yank_to_clipboard,
             "Y" => yank_main_selection_to_clipboard,
@@ -358,6 +360,9 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
         "C-s" => commit_undo_checkpoint,
         "C-x" => completion,
         "C-r" => insert_register,
+        // NOTE: (slugbyte) C-p pastes the clipboard at the cursor. paste_clipboard_before inserts at
+        // the insertion point; the after variant would land one character too far right.
+        "C-p" => paste_clipboard_before,
 
         // NOTE: (slugbyte) word deletes on ctrl only, alt is left to the terminal
         "C-w" | "C-backspace" => delete_word_backward,

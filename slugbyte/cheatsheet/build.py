@@ -31,7 +31,7 @@ KEYS = {
     "e": ("E", "WORD end", "e", "word end", "", "file explorer"),
     "r": ("R", "lsp hover", "r", "replace char", "lsp rename", "lsp rename"),
     "t": ("T", "till prev char", "t", "till next char", "", ""),
-    "y": ("Y", "clipboard menu", "y", "yank", "", "yank to clipboard"),
+    "y": ("Y", "clipboard menu", "y", "yank", "yank clipboard", "yank to clipboard"),
     "u": ("U", "redo", "u", "undo", "half page up", ""),
     "i": ("I", "insert line start", "i", "insert", "", ""),
     "o": ("O", "open line above", "o", "open line below", "only split", ""),
@@ -127,6 +127,7 @@ MENUS = [
         ("esc", "normal mode"), ("C-x", "completion"), ("C-r", "insert register"),
         ("C-w / C-bksp", "delete word back"), ("C-del", "delete word forward"),
         ("C-u / C-k", "kill to line start / end"), ("C-s", "undo checkpoint"),
+        ("C-p", "paste clipboard"),
     ]),
 ]
 

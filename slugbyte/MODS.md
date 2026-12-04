@@ -70,7 +70,7 @@ the `slugbyte_keymap` test in `helix-term/src/keymap.rs`.
 | `backspace` | remove primary selection | unbound |
 | `'` | switch case (`~` too) | unbound |
 | `@` / `$` / `#` | align view top / center / bottom (`V` top too) | select register / shell keep pipe / unbound |
-| `C-p` | paste clipboard | unbound |
+| `C-y` / `C-p` | yank to clipboard (all selections, like `Y y`) / paste clipboard; insert `C-p` pastes at the cursor | unbound |
 | `,` | repeat last motion | keep primary selection |
 | `M` | match brackets (`mm` too) | unbound |
 | `home` / `end` | file start / last line (select mode too) | line start / end |
