@@ -27,6 +27,8 @@ be applied to the Zed config, in the same change.**
 
 - `slugbyte_keymap` test in `helix-term/src/keymap.rs` (one case per fork binding).
 - Integration tests that type the changed keys (`helix-term/tests/test/`).
+- `runtime/tutor` lessons that teach the changed keys, and `helix-term/tests/test/tutor.rs`
+  (one test per tutor exercise that depends on a fork binding). Tutor pages stay 22 lines tall.
 - `slugbyte/MODS.md` current keymap table.
 - Cheat sheet: edit `slugbyte/cheatsheet/build.py`, then `python3 slugbyte/cheatsheet/build.py`
   to re-render the PNGs.

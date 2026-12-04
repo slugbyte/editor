@@ -128,8 +128,8 @@
  --> Th stce misg so.
      This sentence is missing some text.
 
- Note: The status bar will display your current mode.
-       Notice that when you type i, 'NOR' changes to 'INS'.
+ Note: The status bar will display your current mode. Notice
+       that it changes when you type i ('NOR' -> 'INS' by default).
 
 
 
@@ -415,8 +415,8 @@
  --> This is an error-free line with words to move around in.
 
  Note: This works the same in Select mode.
- Note: Another related command is Tab (or Alt-;) which flips the
-       direction of the selection (flips the cursor and anchor).
+ Note: Another related command is Tab which flips the direction
+       of the selection (swaps the cursor and anchor).
 
 
 
@@ -711,7 +711,7 @@
 =================================================================
 
  Type . to repeat the last insert command.
- Type , (or Alt-.) to repeat the last f / t selection.
+ Type , to repeat the last motion (f / t, ]f, ]p and friends).
 
  1. Move the cursor to the line marked '-->' below.
  2. Make a change, insertion or appendage and repeat it with . .
@@ -738,7 +738,7 @@
  * Type r to replace selected characters.
 
  * Type . to repeat the last insertion.
-   * Type , (or Alt-.) to repeat the last f / t selection.
+   * Type , to repeat the last motion, like an f / t selection.
 
 
 
@@ -875,13 +875,13 @@ lines.
  2. Type w to select "watermelons" and yank with y.
  3. Type w to select "bananas".
  4. Change to register b with "b and yank with y.
- 5. Select "mangoes" and type R to replace it with "watermelons".
- 6. Select "pineapples" then type "b R to replace with "bananas".
+ 5. Select "mangoes" and press Alt-p to replace it with
+    "watermelons".
+ 6. Select "pineapples", then type "b Alt-p to replace it with
+    "bananas".
 
  --> I like watermelons and bananas because my favorite fruits
      are mangoes and pineapples.
-
-
 =================================================================
 =                          8.2 MACROS                           =
 =================================================================
@@ -1002,7 +1002,7 @@ lines.
  or use ESC to drop the labels.
 
  The 2-character labels allow you to quickly jump to any location
- in the viewable selection.
+ in the visible part of the file.
 
  1. Move the cursor to the start of the line marked '-->' below.
  2. Type G to enable the 2-character labels, and then the two
@@ -1091,7 +1091,7 @@ lines.
  3. Type S then \. |! Enter (note the spaces after . and !).
     This effectively splits the selection into sentences at each
     dot or exclamation mark.
- 4. Press Alt-; to reverse the selections.
+ 4. Press Tab to flip the selections (cursor to the start).
  5. Type ; to reduce selections to a single character - the first
     letter of each sentence.
  6. Press Alt-` to convert all selected letters to uppercase.
@@ -1128,8 +1128,8 @@ letters! that is not good grammar. you can fix this.
 =                     11.1 COMMENTING A LINE                    =
 =================================================================
 
- Press Alt-c to comment the line under your cursor.
- To uncomment the line, press Alt-c again.
+ Press Ctrl-c (or Space c) to comment the line under your cursor.
+ To uncomment the line, press Ctrl-c again.
 
  1. Move your cursor to the line marked '-->' below.
  2. Now comment the line marked with '-->'.
@@ -1152,7 +1152,7 @@ letters! that is not good grammar. you can fix this.
 
  Using the selections and multi-cursor functionality, you can
  comment multiple lines as long as they are under the selection or
- cursors. To uncomment the lines, press Alt-c again.
+ cursors. To uncomment the lines, press Ctrl-c again.
 
  1. Move your cursor to the line marked with '-->' below.
  2. Now try to select or add more cursors to the other lines marked
@@ -1172,12 +1172,12 @@ letters! that is not good grammar. you can fix this.
 =                       CHAPTER 11 RECAP                        =
 =================================================================
 
- * Use Alt-c to comment a line under your cursor. Press Alt-c
-   again to uncomment.
+ * Use Ctrl-c (or Space c) to comment a line under your cursor.
+   Press Ctrl-c again to uncomment.
  * To comment multiple lines, use the selections or multi-cursors
-   before typing Alt-c. Press Alt-c again to uncomment.
-
-
+   before typing Ctrl-c. Press Ctrl-c again to uncomment.
+ * Space C toggles block comments (/* */) and Space Alt-c forces
+   line comments, for languages that have both.
 
 
 
@@ -1371,7 +1371,7 @@ letters! that is not good grammar. you can fix this.
 =================================================================
 
  Press Ctrl-k to move to the split above your current split.
- Every Ctrl split key also works with Alt (Alt-s, Alt-h, Alt-x).
+ The same letters work after Ctrl-w too (Ctrl-w k, Ctrl-w x).
  Press Ctrl-j to move to the split below. Press Ctrl-h to move to
  the split on the left and Ctrl-l to move to the split on the
  right. To navigate to the next split (in the order they were
@@ -1521,5 +1521,522 @@ letters! that is not good grammar. you can fix this.
 
 
 =================================================================
- This tutorial is still a work-in-progress.
- More sections are planned.
+=                 14.1 SELECTING TO LINE BOUNDS                 =
+=================================================================
+
+ Type L to select from the cursor to the end of the line.
+ Type H to select from the cursor back to the first non-blank
+ character of the line. (In Select mode, H goes to column 0.)
+
+ 1. Move the cursor to the line marked '-->' below.
+ 2. Put the cursor on the T of "THE REST", type L, then d.
+ 3. Move to the third line and put the cursor on the space
+    after the colon. Type H, then d.
+
+ --> Keep this sentence. THE REST OF THIS LINE IS NOISE
+     Keep this sentence.
+     NOISE AT THE START OF THIS LINE: keep this part.
+     keep this part.
+
+ Note: gh, gl and gs move to the line start, the line end and
+       the first non-blank character without selecting.
+
+
+=================================================================
+=                       14.2 THE GOTO MENU                      =
+=================================================================
+
+ Type g to open the Goto menu. A popup lists every target.
+
+   gg  start of the file       ge  last line of the file
+   gt  top of the screen       gb  bottom of the screen
+   gc  center of the screen    g.  last change you made
+
+ Home and End also go to the start and last line of the file.
+ Put a count in front of gg to go to a line: 12gg goes to line
+ 12, the same as typing :12 and Enter.
+
+ 1. Type ge to go to the end of the tutor.
+ 2. Type { to jump back here. gg, ge and :<n> are jumps, so
+    the jumplist remembers where you came from.
+ 3. Type gt, gc and gb and watch the cursor move.
+ 4. Make a small change, move away, then type g. to return.
+
+
+
+=================================================================
+=              14.3 SCROLLING AND ALIGNING THE VIEW             =
+=================================================================
+
+ Ctrl-f and Ctrl-b (or Ctrl-u) move half a page down / up.
+ PageDown and PageUp move a whole page.
+
+ These keys scroll the view and leave the cursor where it is:
+   @  put the cursor line at the top of the screen (V too)
+   $  put the cursor line in the center
+   #  put the cursor line at the bottom
+
+ 1. Press $ to center this line on the screen.
+ 2. Press @, then #, and watch the text move around the cursor.
+ 3. Press Ctrl-f twice and Ctrl-b twice to come back.
+ 4. Press $ again to put this lesson back in the middle.
+
+ Note: Ctrl-d is not half page down in this keymap. It goes to
+       a definition (see chapter 16).
+
+
+
+=================================================================
+=                    14.4 SHAPING SELECTIONS                    =
+=================================================================
+
+ These keys trim selections without moving the cursors:
+   ;          collapse each selection to its cursor
+   Tab        flip each selection (swap cursor and anchor)
+   Escape     keep only the primary selection
+   Backspace  remove the primary selection
+   K          keep only the selections that match a regex
+   %          select the whole file
+
+ 1. Move the cursor to the line marked '-->' below.
+ 2. Type x, then s and cat|dog Enter to select every pet.
+ 3. Type K and cat Enter to keep only the cats.
+ 4. Type c and bird, then press Escape twice.
+
+ --> one cat, one dog, two cats, two dogs
+     one bird, one dog, two birds, two dogs
+
+
+
+=================================================================
+=                        CHAPTER 14 RECAP                       =
+=================================================================
+
+ * Type H / L to select to the start / end of the line.
+   * gh, gl and gs move there without selecting.
+
+ * Type g for the Goto menu: gg / ge file start / last line,
+   gt / gc / gb screen top / center / bottom, g. last change.
+   * 12gg or :12 goes to line 12. Home / End work too.
+
+ * Ctrl-f / Ctrl-b half pages, PageDown / PageUp full pages.
+   * @ / $ / # put the cursor line at the top / center /
+     bottom of the screen.
+
+ * ; collapse, Tab flip, Escape keep primary, Backspace
+   remove primary, K keep matching, % select all.
+
+
+
+
+
+=================================================================
+=                      15.1 THE FILE PICKER                     =
+=================================================================
+
+ Press Space to open the Space menu, the home of the pickers.
+ Space f opens the file picker at the project root (the
+ closest folder with .git). Space F uses the current directory.
+
+ In any picker:
+   type           fuzzy filter the list
+   Up / Down      move (Ctrl-p / Ctrl-n and Tab work too)
+   Enter          open the item here
+   Ctrl-s         open it in a split on the right
+   Ctrl-v         open it in a split below
+   Ctrl-t         show or hide the preview
+   Escape         close the picker
+
+ 1. Press Space f and type a few letters of a file name.
+ 2. Press Escape to close it without opening anything.
+ 3. Press Space ' to reopen the last picker, then Escape.
+
+
+=================================================================
+=                15.2 THE FILE EXPLORER AND :open               =
+=================================================================
+
+ Space e opens a file explorer at the project root. Space .
+ opens it in the directory of the current file.
+
+ It is a picker over one directory: Enter on a folder goes
+ into it, Enter on .. goes up, and Enter on a file opens it.
+
+ You can also open files by name:
+   :open path    (or :o path) open a file, or create a new one
+   :new          (or :n) open an empty scratch buffer
+   gf            open the file path under the cursor
+
+ 1. Press Space e and walk into a folder and back out with ..
+ 2. Press Escape to close it.
+ 3. Type :o and a space, then press Tab to see file name
+    completion. Press Escape to cancel.
+
+
+
+=================================================================
+=                          15.3 BUFFERS                         =
+=================================================================
+
+ Every file you open becomes a buffer. Buffers stay open after
+ you switch away from them.
+
+   Space b   buffer picker
+   gn / gp   next / previous buffer
+   ga        last accessed buffer (flip between two files)
+   gm        last modified buffer
+   :bc       close the current buffer (:bc! drops changes)
+   :bco      close every other buffer
+
+ 1. Type :new Enter to open a scratch buffer.
+ 2. Type ga to come back to the tutor, and ga again to go
+    back to the scratch buffer.
+ 3. Type :bc Enter to close it. You land back in the tutor.
+ 4. Press Space b to see what is open, then Escape.
+
+
+
+=================================================================
+=                15.4 SAVING, RELOADING, RENAMING               =
+=================================================================
+
+   :w           save (:w path saves to a new path)
+   :wa          save every modified buffer
+   :wq          save and quit
+   :qa          quit everything (:qa! drops changes)
+   :reload      reload the file from disk (:rla does all)
+   :rename name rename the current file in its directory
+   :trash       move the current file to $trash and close it
+                (:delete is the same command)
+   :cd path     change the working directory (:pwd prints it)
+
+ This keymap leaves q and Q unbound so your config can use
+ them, for example in ~/.config/helix/config.toml:
+
+   [keys.normal]
+   q = ":wa"
+   Q = ":qa"
+
+ Note: :wa shows a random emote in the status bar.
+=================================================================
+=                15.5 SEARCHING THE WHOLE PROJECT               =
+=================================================================
+
+ Space / searches every file under the working directory with
+ a regex. Matches show in a picker as you type.
+
+ More pickers worth knowing:
+   Space j   jumplist: every place you jumped from
+   Space g   files changed since the last git commit
+   Space ?   command palette: every command and its key
+
+ 1. Press Space ? and type split to see every split command
+    and the key it is on. Press Escape.
+ 2. Press Space / and type TODO to search the project.
+ 3. Press Ctrl-s on a match to open it in a split on the
+    right, then Ctrl-x to close that split.
+
+ Note: Space / respects .gitignore, like the file picker.
+
+
+
+=================================================================
+=                        CHAPTER 15 RECAP                       =
+=================================================================
+
+ * Space f / F file picker, Space e / . file explorer,
+   Space b buffers, Space j jumplist, Space g changed files,
+   Space / search the project, Space ? command palette,
+   Space ' reopen the last picker.
+   * In pickers: Enter opens, Ctrl-s opens on the right,
+     Ctrl-v opens below, Ctrl-t toggles the preview.
+
+ * :o path opens a file, :new a scratch buffer, gf the path
+   under the cursor.
+
+ * gn / gp next / previous buffer, ga last accessed,
+   gm last modified, :bc close, :bco close the others.
+
+ * :w :wa :wq :qa :reload :rename :trash :cd
+
+
+
+
+=================================================================
+=               16.1 A CODE BUFFER TO PRACTICE IN               =
+=================================================================
+
+ Syntax-aware keys need a language. The tutor has none, so
+ make a scratch Rust buffer to practice in:
+
+ 1. Put the cursor on the first fn below, type 8x to select
+    the snippet, then y to yank it.
+ 2. Press Ctrl-w n s to open a scratch buffer on the right.
+ 3. Type p to paste, then :lang rust Enter.
+ 4. Use this split for the rest of the chapter. Ctrl-h and
+    Ctrl-l move between it and the tutor.
+
+ fn area(width: u32, height: u32) -> u32 {
+     width * height
+ }
+
+ fn main() {
+     let size = area(3, 4);
+     println!("{}", size);
+ }
+=================================================================
+=                    16.2 SELECTING BY SYNTAX                   =
+=================================================================
+
+ Helix parses code with tree-sitter, so selections can follow
+ the syntax tree instead of characters:
+
+   Alt-Up     expand to the enclosing syntax node
+   Alt-Down   shrink back to the node you came from
+   Alt-Left   select the previous sibling node
+   Alt-Right  select the next sibling node
+
+ 1. In the Rust split, put the cursor on width in the body of
+    fn area (the line width * height).
+ 2. Press Alt-Up a few times: the selection grows from the
+    word to the expression, the block and the whole function.
+ 3. Press Alt-Down to shrink it again.
+ 4. Put the cursor on width in the parameter list. Press
+    Alt-Up twice to select width: u32, then Alt-Right twice
+    (the comma between them is a sibling too).
+
+
+=================================================================
+=               16.3 TEXT OBJECTS AND SYNTAX JUMPS              =
+=================================================================
+
+ Match mode text objects understand code. After mi or ma:
+   f  function     t  type (struct, enum, class)
+   a  argument     c  comment
+   e  entry        T  test
+   w  word         p  paragraph (works in plain text too)
+
+ [ and ] jump to the previous / next one: ]f / [f functions,
+ ]t / [t types, ]a / [a arguments, ]c / [c comments,
+ ]p / [p paragraphs. Type , to repeat the last jump.
+ ]Space and [Space add an empty line below / above.
+
+ 1. In the Rust split, put the cursor inside fn main and type
+    maf to select the whole function. Press ; to collapse.
+ 2. Type [f and ]f to move between the two functions.
+ 3. Put the cursor on the 3 in area(3, 4) and type mia to
+    select the argument. Type c and 5, then Escape.
+
+
+=================================================================
+=                    16.4 THE LANGUAGE SERVER                   =
+=================================================================
+
+ With a language server running, Helix knows what code means.
+ Run e --health rust in a shell to see if one is installed.
+
+   Ctrl-d    go to definition (gd too)
+   gy / gi   go to type definition / implementation
+   gr        list references in a picker
+   R         show docs for the symbol (Space k too)
+   Ctrl-r    rename the symbol everywhere (Space r too)
+   Space a   code actions: quick fixes, imports, refactors
+   Space s   symbols in this file (Space S: the workspace)
+   Space h   select every reference to the symbol here
+   =         format the selection
+   Ctrl-x    in Insert mode, open the completion menu
+
+ Scratch buffers get no server, but Space s still works from
+ the syntax tree: try it in the Rust split. Ctrl-d and gr are
+ jumps, so { brings you back after following one.
+
+=================================================================
+=                16.5 DIAGNOSTICS AND GIT CHANGES               =
+=================================================================
+
+ Errors and warnings from the server are diagnostics:
+   _ / -       next / previous diagnostic
+   ]d / [d     next / previous too, ]D / [D last / first
+   Space d     picker of this file's diagnostics
+   Space D     picker of the whole workspace's diagnostics
+
+ In a git repository the gutter marks the lines you changed:
+   ]g / [g     next / previous change
+   ]G / [G     last / first change
+   mig         select the change under the cursor
+   :diffget    undo the change under the cursor (:diffg)
+   Space g     picker of changed files
+
+ Try these in a project file: open one with Space f, edit a
+ few lines, then walk the changes with ]g and [g.
+
+ When done, type :bc! in the Rust split to close it.
+
+=================================================================
+=                        CHAPTER 16 RECAP                       =
+=================================================================
+
+ * :lang name sets the language of a buffer.
+
+ * Alt-Up / Alt-Down grow / shrink the selection by syntax
+   node, Alt-Left / Alt-Right step through siblings.
+
+ * mi / ma with f t a c e T w p select code objects.
+   * ]f [f ]t [t ]a [a ]c [c ]p [p jump between them.
+
+ * Ctrl-d definition, gy type, gi implementation, gr refs,
+   R hover, Ctrl-r rename, Space a code action, Space s / S
+   symbols, Space h select refs, = format.
+
+ * _ / - next / previous diagnostic, Space d / D pickers.
+ * ]g / [g next / previous change, :diffget undoes one.
+
+
+
+
+=================================================================
+=                     17.1 WHAT GETS YANKED                     =
+=================================================================
+
+ Which keys write the yank register in this keymap:
+   d  delete and yank           D      delete, no yank
+   C  change and yank           c      change, no yank
+   y  yank                      Alt-p  replace with the yank
+
+ Because c does not yank, you can yank once and then change
+ other text without losing what you yanked.
+
+ 1. On the line below, put the cursor on red and type e y.
+ 2. Put the cursor on blue, type e, then c green Escape.
+ 3. Put the cursor on yellow, type e, then press Alt-p.
+
+ --> red blue yellow
+     red green red
+
+ Note: Y opens the clipboard menu: Y y yank, Y p / Y P paste,
+       Y r replace. Ctrl-p pastes the clipboard too.
+
+=================================================================
+=                      17.2 SHELL COMMANDS                      =
+=================================================================
+
+ Selections can go through shell commands:
+   |      pipe each selection through a command, replace it
+   Alt-|  pipe each selection to a command, keep it
+   !      insert the command's output before each selection
+   Alt-!  insert the command's output after each selection
+   :sh    run a command and show its output in a popup
+
+ 1. Move the cursor to the first line of the list below.
+ 2. Type 4x to select the four lines.
+ 3. Type | and sort Enter. The lines come back sorted.
+ 4. Move to the empty line under the list, type ! and
+    date Enter.
+
+     pear
+     apple
+     fig
+     banana
+
+=================================================================
+=                     17.3 INSERT MODE KEYS                     =
+=================================================================
+
+ Insert mode has editing keys of its own:
+   Ctrl-w      delete the word before the cursor
+               (Ctrl-Backspace too, Ctrl-Del deletes forward)
+   Ctrl-u      delete back to the start of the line
+   Ctrl-k      delete to the end of the line
+   Ctrl-r      insert a register, Ctrl-r " pastes the yank
+   Ctrl-x      open the completion menu
+   Ctrl-s      save an undo point, so u undoes less at once
+   Shift-Tab   insert a real tab character
+
+ 1. Move to the line below and type A to append.
+ 2. Press Ctrl-w three times to delete "junk junk junk".
+ 3. Type text. and press Escape.
+
+ --> This line ends with some junk junk junk
+     This line ends with some text.
+
+ Note: Your config's [keys.insert] can rebind these keys.
+=================================================================
+=                 17.4 COMMAND MODE AND SETTINGS                =
+=================================================================
+
+ Command mode (:) has completion and history:
+   Tab / Shift-Tab   cycle completions
+   Up / Down         earlier / later commands
+   Ctrl-r <reg>      insert a register (Ctrl-r / is the search)
+
+ Commands worth knowing:
+   :set key value    change an option until you quit
+   :toggle key       flip an option (:toggle soft-wrap.enable)
+   :theme name       change the theme (Tab previews each one)
+   :config-open      open your config.toml
+   :config-reload    apply config changes without restarting
+   :log-open         open the log, useful when a server fails
+   :tutor            open this tutor again
+
+ 1. Type :theme and a space, then Tab a few times to preview
+    themes. Press Escape to keep the current one.
+ 2. Type :toggle soft-wrap.enable Enter, twice.
+
+=================================================================
+=                     17.5 FIND AND REPLACE                     =
+=================================================================
+
+ Helix has no :s command. Find and replace is select, then
+ edit, using what you already know:
+
+ 1. Select the area: x for lines, mip for a paragraph, % for
+    the whole file.
+ 2. Type s and a regex, then Enter. Every match is selected.
+ 3. Type c and the new text, then press Escape twice.
+
+ Or start from the word under the cursor: miw, then * to
+ make it the search, v to enter Select mode and n to add
+ each next match.
+
+ Rename every foo to count in the paragraph below, using
+ mip, s and c.
+
+     let foo = 0;
+     foo = foo + 1;
+     print(foo);
+=================================================================
+=                        CHAPTER 17 RECAP                       =
+=================================================================
+
+ * d and C yank, D and c do not. Alt-p replaces with the
+   yank. Y opens the clipboard menu, Ctrl-p pastes from it.
+
+ * | pipes selections through a shell command, ! inserts its
+   output, Alt-! appends it, :sh shows it.
+
+ * In Insert mode: Ctrl-w / Ctrl-Del delete words, Ctrl-u
+   deletes to the line start, Ctrl-r inserts a register,
+   Ctrl-x completes, Ctrl-s saves an undo point.
+
+ * In Command mode: Tab completes, Up / Down walk history.
+   :set :toggle :theme :config-open :config-reload :log-open
+
+ * Find and replace: select the area, s regex Enter, c.
+
+
+
+
+=================================================================
+=                          WHAT'S NEXT                          =
+=================================================================
+
+ * Press Space ? to search every command and see its key.
+ * :tutor reopens this file. Nothing you did here is saved
+   unless you wrote it somewhere with :w path.
+ * e --health shows which languages have a grammar and a
+   language server.
+ * The keymap of this build is listed in slugbyte/MODS.md, with
+   a cheat sheet in slugbyte/cheatsheet/.
+ * The Helix docs live at https://docs.helix-editor.com.
+
+=================================================================

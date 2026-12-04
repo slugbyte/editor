@@ -39,6 +39,7 @@ git fetch upstream && git rebase upstream/master   # on qwerty
 | README, TODO.md, screenshot | various | ported |
 | **workman keymap** (`keymap/default.rs`) | d64eced9 → a5f5dbea | **replaced** by the qwerty keymap below (upstream defaults + chosen workman habits). Old file kept at `slugbyte/workman-keymap.rs`, diff vs 25.07.1 at `slugbyte/workman-keymap.diff` |
 | picker split keys: `C-h` = hsplit, `C-s` = vsplit (upstream `C-s` / `C-v`) | 0a208784 | reworked: picker `C-s` = vsplit, `C-v` = hsplit, matching the editor's split keys |
+| `runtime/tutor` for this keymap: ch 1-13 fixed for fork keys, ch 14-17 added (navigation, files / pickers, syntax / LSP / git, power editing); `helix-term/tests/test/tutor.rs` types the fork-dependent exercises | f28bb1db6 + this | reworked |
 | dev profile without debug-assertions (only in `upgrade-2026-03-18`, for highlight panic #13879) | 7c97bc0d | not ported; revisit if the panic shows up |
 
 ## Current qwerty keymap
