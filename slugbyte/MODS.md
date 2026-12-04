@@ -22,7 +22,7 @@ git fetch upstream && git rebase upstream/master   # on qwerty
 | mod | origin commit(s) | status on `qwerty` |
 |---|---|---|
 | binary named `e`, `e --version` shows build date + `:)`, help header `e <ver>` | 6319fe13, 7c7cde2a | ported |
-| `Makefile` (build / install-user / install-sys, needs `$user`), `editor.desktop` | 3dde314b, 7c7cde2a | ported as-is |
+| `ii.zon` (dev / release / install via `ii`, replaces the old `Makefile`), ii stamp in `e --version`, `editor.desktop` | 3dde314b, 7c7cde2a | reworked |
 | push_jump on find/till char (`f t F T` and `<ret>` variant) | c8070514 | ported |
 | push_jump on diag/change/ts-object/last-modification motions | c8070514 | **now upstream**, dropped |
 | push_jump in jump_to_word only on valid label (TODO.md item) | — | **now upstream**, dropped |

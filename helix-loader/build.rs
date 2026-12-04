@@ -35,11 +35,27 @@ fn main() {
     } else {
         format!("{MAJOR}.{minor}.{PATCH}")
     };
-    let version: Cow<_> = match (&git_hash, &build_date) {
-        (Some(git_hash), Some(date)) => {
+    // NOTE: (slugbyte) builds made by `ii` (see ii.zon) carry their release stamp in II_* env
+    // vars. Cargo only reruns this script when they change if we ask it to.
+    for name in ["II_VERSION", "II_DESC", "II_DATE", "II_COMMIT", "II_DIRTY"] {
+        println!("cargo:rerun-if-env-changed={name}");
+    }
+    let ii_stamp = std::env::var("II_VERSION").ok().map(|ii_version| {
+        let ii_commit = std::env::var("II_COMMIT").unwrap_or_else(|_| "dev".to_string());
+        let ii_commit_short: String = ii_commit.chars().take(8).collect();
+        let ii_dirty = std::env::var("II_DIRTY").map(|dirty| dirty == "1").unwrap_or(false);
+        let ii_dirty_mark = if ii_dirty { "-dirty" } else { "" };
+        let ii_date = std::env::var("II_DATE").unwrap_or_else(|_| "dev".to_string());
+        let ii_desc = std::env::var("II_DESC").unwrap_or_else(|_| "dev".to_string());
+        format!("{ii_version} {ii_commit_short}{ii_dirty_mark} ({ii_date}) '{ii_desc}'")
+    });
+
+    let version: Cow<_> = match (&ii_stamp, &git_hash, &build_date) {
+        (Some(ii_stamp), _, _) => ii_stamp.clone().into(),
+        (None, Some(git_hash), Some(date)) => {
             format!("{} ({}) {} :)", calver, &git_hash[..8], date).into()
         }
-        (Some(git_hash), None) => format!("{} ({})", calver, &git_hash[..8]).into(),
+        (None, Some(git_hash), None) => format!("{} ({})", calver, &git_hash[..8]).into(),
         _ => calver.into(),
     };
 

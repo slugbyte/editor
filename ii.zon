@@ -1,0 +1,14 @@
+// Targets for `ii`, see `ii --help`.
+// `--bin e` is needed because helix-loader also builds `hx-loader`.
+.{
+    .spec = 1,
+    .targets = .{
+        .{
+            .name = "e",
+            .lang = .rust,
+            .dev = .{ "build", "--bin", "e" },
+            .release = .{ "build", "--release", "--bin", "e" },
+            .@"test" = .{ "test", "--workspace" },
+        },
+    },
+}
