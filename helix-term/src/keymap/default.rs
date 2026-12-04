@@ -22,7 +22,7 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
         // NOTE: (slugbyte) R is hover (replace_with_yanked is unbound, Y r replaces from clipboard)
         "R" => hover,
         // NOTE: (slugbyte) , repeats the last motion (esc keeps the primary selection now)
-        "," | "A-." =>  repeat_last_motion,
+        "," => repeat_last_motion,
 
         "~" | "'" => switch_case,
         "`" => switch_to_lowercase,
@@ -84,19 +84,19 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
         "C" => change_selection,
 
         // NOTE: (slugbyte) copy-selection moved from C / A-C (C is now change)
-        // NOTE: (slugbyte) A-c comments, duplicate selection lives on A-d / A-D
-        "A-c" => toggle_comments,
+        // NOTE: (slugbyte) C-c comments (upstream default), duplicate selection lives on A-d / A-D
+        "C-c" => toggle_comments,
         "A-d" => copy_selection_on_next_line,
         "A-D" => copy_selection_on_prev_line,
 
 
         "s" => select_regex,
-        // NOTE: (slugbyte) A-s is vsplit, split on newline moved to A-r ("rows")
+        // NOTE: (slugbyte) split on newline moved from A-s to A-r ("rows"), A-s belongs to the terminal
         "A-r" => split_selection_on_newline,
         "S" => split_selection,
         ";" => collapse_selection,
         // NOTE: (slugbyte) tab flips the selection
-        "tab" | "A-;" => flip_selections,
+        "tab" => flip_selections,
         "A-up" => expand_selection,
         "A-down" => shrink_selection,
         // NOTE: (slugbyte) A-p is replace_with_yanked (workman), prev sibling stays on A-left
@@ -180,10 +180,9 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
         "<" => unindent,
         "=" => format_selections,
         "J" => join_selections,
-        "A-J" => join_selections_space,
-        // NOTE: (slugbyte) backspace drops the primary selection (workman habit)
+        // NOTE: (slugbyte) no A-J join-space / A-K remove: the terminal moves panes on alt+shift+hjkl
         "K" => keep_selections,
-        "A-K" => remove_selections,
+        // NOTE: (slugbyte) backspace drops the primary selection (workman habit)
 
         "backspace" => remove_primary_selection,
 
@@ -234,16 +233,17 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
 
         // z family for save/restore/combine from/to sels from register
 
-        // NOTE: (slugbyte) window keys without the C-w prefix, same letters as the C-w menu,
-        // on both ctrl and alt; x closes; s splits side by side, v stacks (swapped from upstream)
-        "C-s" | "A-s" => vsplit,
-        "C-v" | "A-v" => hsplit,
-        "C-x" | "A-x" => wclose,
-        "C-o" | "A-o" => wonly,
-        "C-h" | "A-h" => jump_view_left,
-        "C-j" | "A-j" => jump_view_down,
-        "C-k" | "A-k" => jump_view_up,
-        "C-l" | "A-l" => jump_view_right,
+        // NOTE: (slugbyte) window keys without the C-w prefix, same letters as the C-w menu;
+        // x closes; s splits side by side, v stacks (swapped from upstream). Ctrl only: cmd is the
+        // system, alt is the application (the terminal uses the same letters on alt for its panes).
+        "C-s" => vsplit,
+        "C-v" => hsplit,
+        "C-x" => wclose,
+        "C-o" => wonly,
+        "C-h" => jump_view_left,
+        "C-j" => jump_view_down,
+        "C-k" => jump_view_up,
+        "C-l" => jump_view_right,
 
         // NOTE: (slugbyte) jumplist on { / } (C-o is wonly now, save_selection is space J)
         "{" => jump_backward,
@@ -359,8 +359,9 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
         "C-x" => completion,
         "C-r" => insert_register,
 
-        "C-w" | "A-backspace" | "C-backspace" => delete_word_backward,
-        "A-d" | "A-del" | "C-del" => delete_word_forward,
+        // NOTE: (slugbyte) word deletes on ctrl only, alt is left to the terminal
+        "C-w" | "C-backspace" => delete_word_backward,
+        "C-del" => delete_word_forward,
         "C-u" => kill_to_line_start,
         "C-k" => kill_to_line_end,
         "C-h" | "backspace" | "S-backspace" => delete_char_backward,

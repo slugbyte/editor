@@ -22,13 +22,13 @@ async fn insert_mode_cursor_position() -> anyhow::Result<()> {
 /// Range direction is preserved when escaping insert mode to normal
 #[tokio::test(flavor = "multi_thread")]
 async fn insert_to_normal_mode_cursor_position() -> anyhow::Result<()> {
-    test(("#[f|]#oo\n", "vll<A-;><esc>", "#[|foo]#\n")).await?;
+    test(("#[f|]#oo\n", "vll<tab><esc>", "#[|foo]#\n")).await?;
     test((
         indoc! {"\
                 #[f|]#oo
                 #(b|)#ar"
         },
-        "vll<A-;><esc>",
+        "vll<tab><esc>",
         indoc! {"\
                 #[|foo]#
                 #(|bar)#"
@@ -657,7 +657,7 @@ async fn repeat_find_char() -> anyhow::Result<()> {
             #[o|]#ne two
             one two"
         },
-        "ft<A-.>",
+        "ft,",
         indoc! {
             "\
             one #[two
@@ -673,7 +673,7 @@ async fn repeat_find_char() -> anyhow::Result<()> {
             one two
             "
         },
-        "f<ret><A-.>",
+        "f<ret>,",
         indoc! {
             "\
             one two#[
@@ -690,7 +690,7 @@ async fn repeat_find_char() -> anyhow::Result<()> {
             one two
             "
         },
-        "ftf<ret><A-.>",
+        "ftf<ret>,",
         indoc! {
             "\
             one two#[

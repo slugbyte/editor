@@ -466,7 +466,7 @@ async fn test_delete_word_backward() -> anyhow::Result<()> {
 #[tokio::test(flavor = "multi_thread")]
 async fn test_delete_word_forward() -> anyhow::Result<()> {
     // don't panic when deleting overlapping ranges
-    test(("fo#[o|]#b#(|ar)#", "i<A-d><esc>", "fo#[\n|]#")).await?;
+    test(("fo#[o|]#b#(|ar)#", "i<C-del><esc>", "fo#[\n|]#")).await?;
     Ok(())
 }
 
@@ -738,7 +738,7 @@ async fn test_join_selections_space() -> anyhow::Result<()> {
 
             e|]#
         "},
-        "<A-J>",
+        "<space>?join_selections_space<ret>",
         indoc! {"\
             a#[ |]#b#( |)#c#( |)#d#( |)#e
         "},
@@ -751,7 +751,7 @@ async fn test_join_selections_space() -> anyhow::Result<()> {
             #[a|]#bc
             def
         "},
-        "<A-J>",
+        "<space>?join_selections_space<ret>",
         indoc! {"\
             abc#[ |]#def
         "},
@@ -765,7 +765,7 @@ async fn test_join_selections_space() -> anyhow::Result<()> {
 
             def
         "},
-        "<A-J>",
+        "<space>?join_selections_space<ret>",
         indoc! {"\
             #[a|]#bc
             def
@@ -780,7 +780,7 @@ async fn test_join_selections_space() -> anyhow::Result<()> {
 
                 def
         "},
-        "<A-J><A-J>",
+        "<space>?join_selections_space<ret><space>?join_selections_space<ret>",
         indoc! {"\
             abc#[ |]#def
         "},
@@ -796,7 +796,7 @@ async fn test_join_selections_space() -> anyhow::Result<()> {
 
             c |]#
         "},
-        "<A-J>",
+        "<space>?join_selections_space<ret>",
         indoc! {"\
             aaa   #[ |]#bb  #( |)#c 
         "},
@@ -859,7 +859,7 @@ async fn test_toggle_comments_inside_comment_injection() -> anyhow::Result<()> {
         indoc! {"\
             // #[a|]#bc
         "},
-        ":lang rust<ret><A-c>",
+        ":lang rust<ret><C-c>",
         indoc! {"\
             #[a|]#bc
         "},
@@ -873,7 +873,7 @@ async fn test_toggle_comments_inside_comment_injection() -> anyhow::Result<()> {
         indoc! {"\
             /// #[a|]#bc
         "},
-        ":lang rust<ret><A-c>",
+        ":lang rust<ret><C-c>",
         indoc! {"\
             #[a|]#bc
         "},
@@ -885,7 +885,7 @@ async fn test_toggle_comments_inside_comment_injection() -> anyhow::Result<()> {
         indoc! {"\
             //! #[a|]#bc
         "},
-        ":lang rust<ret><A-c>",
+        ":lang rust<ret><C-c>",
         indoc! {"\
             #[a|]#bc
         "},
@@ -898,7 +898,7 @@ async fn test_toggle_comments_inside_comment_injection() -> anyhow::Result<()> {
         indoc! {"\
             #[l|]#et x = 5;
         "},
-        ":lang rust<ret><A-c>",
+        ":lang rust<ret><C-c>",
         indoc! {"\
             // #[l|]#et x = 5;
         "},

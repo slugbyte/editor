@@ -51,7 +51,7 @@ the `slugbyte_keymap` test in `helix-term/src/keymap.rs`.
 | `H` / `L` | extend to line begin (first non-blank) / line end; select mode: line start / end | unbound |
 | `D` | delete without yanking | unbound |
 | `c` / `C` | change without yanking / change and yank | `c` yanks, `A-c` no-yank, `C` copy to next line |
-| `A-c` | toggle comments (`space c` too) | change without yanking |
+| `C-c` | toggle comments (`space c` too) | toggle comments (same as upstream) |
 | `A-d` / `A-D` | copy selection to next / prev line | `C` / `A-C` |
 | `A-r` | split selection on newlines | `A-s` |
 | `A-X` | shrink selection to line bounds | `A-x` |
@@ -61,16 +61,16 @@ the `slugbyte_keymap` test in `helix-term/src/keymap.rs`.
 | `-` / `_` | prev / next diagnostic | unbound / trim selections |
 | `A-=` | trim selections | `_` |
 | `esc` | collapse to the primary selection (still exits other modes) | normal mode |
-| `C-s` `C-v` `C-x` `C-o` (and `A-` versions) | vsplit (side by side), hsplit (stacked), close, only. Same letters as the `C-w` menu, where `s` / `v` are swapped from upstream too and `x` also closes; pickers match | save selection / – / decrement / jump back |
-| `C-h/j/k/l`, `A-h/j/k/l` | move to window left/down/up/right | unbound |
+| `C-s` `C-v` `C-x` `C-o` | vsplit (side by side), hsplit (stacked), close, only. Same letters as the `C-w` menu, where `s` / `v` are swapped from upstream too and `x` also closes; pickers match | save selection / – / decrement / jump back |
+| `C-h/j/k/l` | move to window left/down/up/right | unbound |
 | `{` / `}` | jumplist back / forward | unbound |
 | `space J` | save selection to jumplist | `C-s` |
-| `tab` | flip selections (`A-;` too) | jump forward |
+| `tab` | flip selections | jump forward |
 | `backspace` | remove primary selection | unbound |
 | `'` | switch case (`~` too) | unbound |
 | `@` / `$` / `#` | align view top / center / bottom (`V` top too) | select register / shell keep pipe / unbound |
 | `C-p` | paste clipboard | unbound |
-| `,` | repeat last motion (`A-.` too) | keep primary selection |
+| `,` | repeat last motion | keep primary selection |
 | `M` | match brackets (`mm` too) | unbound |
 | `home` / `end` | file start / last line (select mode too) | line start / end |
 | `G` | jump labels (goto_word) | goto line (use `:<n>`) |
@@ -82,7 +82,7 @@ the `slugbyte_keymap` test in `helix-term/src/keymap.rs`.
 | `C-f` / `C-b`, `C-u` | half page down / up; full pages on pagedown / pageup | full pages |
 | `C-i` | unbound (terminals send it as tab) | jump forward |
 | `C-a` | unbound (no increment / decrement; `C-x` closes windows) | increment |
-| insert `C-backspace` / `C-del` | delete word back / forward | unbound |
+| insert `C-backspace` / `C-del` | delete word back / forward (`A-backspace` / `A-d` / `A-del` unbound) | unbound |
 
 Trimmed from the upstream defaults (unbound on purpose, still reachable from the `space ?`
 command palette; the `slugbyte_keymap` test checks they stay unbound):
@@ -90,7 +90,12 @@ command palette; the `slugbyte_keymap` test checks they stay unbound):
 `A-(` `A-)` `S-tab` rotate / reverse contents, `A-i` `A-n` `A-a` `A-I` `A-e` `A-b` syntax moves
 (kept on `A-up` / `A-down` / `A-left` / `A-right`), `A-u` `A-U` earlier / later, `?` reverse search,
 `A-*` raw selection search, `C-esc` `C-backspace` `C-c` `C-ins` `S-ins` aliases, `C-a` increment,
-`A-,` remove primary (use `backspace`), and the `space G` debug menu.
+`A-,` remove primary (use `backspace`), `A-.` / `A-;` aliases (use `,` / `tab`), `A-J` join with
+space and `A-K` remove selections, and the `space G` debug menu.
+
+Modifier layers: cmd = system, alt = application (rex panes: `alt+hjkl` focus, `alt+shift+hjkl`
+move, `alt+s/v/x/o/z` split / close / only / zoom), ctrl = terminal / editor. So window keys are
+ctrl only, and the editor must not bind `A-h/j/k/l`, `A-H/J/K/L`, `A-s/v/x/o/z` (rex eats them).
 
 ## Old workman keymap, by intent
 

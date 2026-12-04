@@ -520,8 +520,8 @@ mod tests {
             (Mode::Normal, "D", "delete_selection_noyank"),
             (Mode::Normal, "c", "change_selection_noyank"),
             (Mode::Normal, "C", "change_selection"),
-            (Mode::Normal, "A-c", "toggle_comments"),
-            (Mode::Select, "A-c", "toggle_comments"),
+            (Mode::Normal, "C-c", "toggle_comments"),
+            (Mode::Select, "C-c", "toggle_comments"),
             (Mode::Normal, "A-d", "copy_selection_on_next_line"),
             (Mode::Normal, "A-D", "copy_selection_on_prev_line"),
             (Mode::Normal, "A-r", "split_selection_on_newline"),
@@ -529,19 +529,11 @@ mod tests {
             (Mode::Normal, "A-down", "shrink_selection"),
             (Mode::Normal, "A-left", "select_prev_sibling"),
             (Mode::Normal, "A-right", "select_next_sibling"),
-            (Mode::Normal, "A-s", "vsplit"),
-            (Mode::Normal, "A-v", "hsplit"),
-            (Mode::Normal, "A-x", "wclose"),
             (Mode::Normal, "C-x", "wclose"),
             (Mode::Normal, "C-w x", "wclose"),
             (Mode::Normal, "C-w s", "vsplit"),
             (Mode::Normal, "C-w v", "hsplit"),
             (Mode::Normal, "C-w n s", "vsplit_new"),
-            (Mode::Normal, "A-o", "wonly"),
-            (Mode::Normal, "A-h", "jump_view_left"),
-            (Mode::Normal, "A-j", "jump_view_down"),
-            (Mode::Normal, "A-k", "jump_view_up"),
-            (Mode::Normal, "A-l", "jump_view_right"),
             (Mode::Normal, "z", "record_macro"),
             (Mode::Normal, "Z", "replay_macro"),
             (Mode::Normal, "Y y", "yank_to_clipboard"),
@@ -612,12 +604,19 @@ mod tests {
         for key in [
             "A-,", "A-minus", "A-_", "S-tab", "A-i", "A-I", "A-n", "A-a", "A-e", "A-b", "A-X",
             "?", "A-*", "A-u", "A-U", "C-esc", "C-backspace", "A-=", "A-(", "A-)", "A-:",
-            "C-ins", "S-ins", "C-c",
+            "C-ins", "S-ins", "A-.", "A-;", "A-J", "A-K", "A-c",
+            // Window keys live on ctrl only; alt+hjkl / alt+s v x o / alt+z belong to the terminal.
+            "A-s", "A-v", "A-x", "A-o", "A-h", "A-j", "A-k", "A-l", "A-z",
         ] {
             let k = key.parse::<KeyEvent>().unwrap();
             assert!(normal.search(&[k]).is_none(), "{key} should be unbound");
         }
         assert!(normal.search(&[key!(' '), key!('G')]).is_none());
+        let insert = keymaps.get(&Mode::Insert).unwrap();
+        for key in ["A-backspace", "A-d", "A-del"] {
+            let k = key.parse::<KeyEvent>().unwrap();
+            assert!(insert.search(&[k]).is_none(), "insert {key} should be unbound");
+        }
         // no view menu, q / Q are free for config
         assert!(normal.search(&[key!('q')]).is_none());
         assert!(normal.search(&[key!('Q')]).is_none());
