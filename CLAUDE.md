@@ -37,12 +37,13 @@ be applied to the Zed config, in the same change.**
 
 - `cargo test -p helix-term --lib keymap`
 - `cargo test -p helix-term --features integration --test integration`
-- Builds and installs go through `ii` (config in `ii.zon`, release log in `ii.re.zon`; see `ii --help`):
-  - `ii e` -- dev build into `target/debug/e`, no install.
-  - `ii e --dev` -- dev build installed as `~/.local/bin/e-dev`.
-  - `ii e --release --desc "text" [--minor | --major]` -- needs a clean tree; runs
-    `cargo test --workspace`, commits `ii.re.zon`, tags `e-v<version>`, installs
-    `~/.local/bin/e`. Never pushes: `git push --follow-tags` to publish.
+- Dev builds are plain cargo: `cargo build --bin e` -> `target/debug/e`. `ii` only releases.
+- Releases and installs go through `ii` (config in `ii.zon`, release log in `ii.re.zon`; see `ii --help`):
+  - `ii e` -- show the last release and what is installed. Builds nothing.
+  - `ii e --release --desc "text" --changelog "- bullets" [--minor | --major]` -- needs a clean
+    tree; runs `cargo test --workspace`, commits `ii.re.zon` and a `CHANGELOG.md` entry, tags
+    `e-v<version>`, installs `~/.local/bin/e`. Never pushes: `git push --follow-tags` to publish.
+  - `ii e --install` -- install the release recorded in `ii.re.zon`, built from its tag.
   - `ii e --undo` / `ii e --history` -- roll back or list installed builds.
   - `e --version` shows the ii stamp (`II_*` env read in `helix-loader/build.rs`); a plain
     `cargo build` shows the calver + git hash instead.
