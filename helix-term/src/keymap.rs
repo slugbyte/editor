@@ -577,8 +577,6 @@ mod tests {
             (Mode::Normal, "A-p", "replace_with_yanked"),
             (Mode::Normal, "A-left", "select_prev_sibling"),
             (Mode::Normal, "C-f", "page_cursor_half_down"),
-            (Mode::Normal, "C-b", "page_cursor_half_up"),
-            (Mode::Normal, "C-u", "page_cursor_half_up"),
             (Mode::Normal, "pagedown", "page_down"),
             (Mode::Normal, "pageup", "page_up"),
             (Mode::Select, "H", "extend_to_line_start"),
@@ -610,6 +608,8 @@ mod tests {
             "C-ins", "S-ins", "A-.", "A-;", "A-J", "A-K", "A-c",
             // Window keys live on ctrl only; alt+hjkl / alt+s v x o / alt+z belong to the terminal.
             "A-s", "A-v", "A-x", "A-o", "A-h", "A-j", "A-k", "A-l", "A-z",
+            // Half page up is unused; ctrl-b is the bottom dock in zed.
+            "C-b", "C-u",
         ] {
             let k = key.parse::<KeyEvent>().unwrap();
             assert!(normal.search(&[k]).is_none(), "{key} should be unbound");

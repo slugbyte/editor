@@ -1568,7 +1568,7 @@ letters! that is not good grammar. you can fix this.
 =              14.3 SCROLLING AND ALIGNING THE VIEW             =
 =================================================================
 
- Ctrl-f and Ctrl-b (or Ctrl-u) move half a page down / up.
+ Ctrl-f moves half a page down.
  PageDown and PageUp move a whole page.
 
  These keys scroll the view and leave the cursor where it is:
@@ -1578,7 +1578,7 @@ letters! that is not good grammar. you can fix this.
 
  1. Press $ to center this line on the screen.
  2. Press @, then #, and watch the text move around the cursor.
- 3. Press Ctrl-f twice and Ctrl-b twice to come back.
+ 3. Press Ctrl-f twice, then PageUp to come back.
  4. Press $ again to put this lesson back in the middle.
 
  Note: Ctrl-d is not half page down in this keymap. It goes to
@@ -1619,7 +1619,7 @@ letters! that is not good grammar. you can fix this.
    gt / gc / gb screen top / center / bottom, g. last change.
    * 12gg or :12 goes to line 12. Home / End work too.
 
- * Ctrl-f / Ctrl-b half pages, PageDown / PageUp full pages.
+ * Ctrl-f half page down, PageDown / PageUp full pages.
    * @ / $ / # put the cursor line at the top / center /
      bottom of the screen.
 

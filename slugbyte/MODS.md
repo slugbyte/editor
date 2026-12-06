@@ -80,7 +80,8 @@ the `slugbyte_keymap` test in `helix-term/src/keymap.rs`.
 | `C-d` | goto definition | half page down |
 | `C-r` | rename symbol | unbound |
 | `V` | align view top | unbound |
-| `C-f` / `C-b`, `C-u` | half page down / up; full pages on pagedown / pageup | full pages |
+| `C-f` | half page down; full pages on pagedown / pageup | full page down |
+| `C-b` / `C-u` | unbound (`C-b` is the bottom dock in zed) | full / half page up |
 | `C-i` | unbound (terminals send it as tab) | jump forward |
 | `C-a` | unbound (no increment / decrement; `C-x` closes windows) | increment |
 | insert `C-backspace` / `C-del` | delete word back / forward (`A-backspace` / `A-d` / `A-del` unbound) | unbound |

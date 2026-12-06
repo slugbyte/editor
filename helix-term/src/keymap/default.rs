@@ -199,10 +199,10 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
 
         // NOTE: (slugbyte) esc in normal mode collapses to the primary selection
         "esc" => unruly_normal_mode_or_keep_primary_selection,
-        // NOTE: (slugbyte) C-f / C-b are half pages (C-d is goto definition), full pages on pageup / pagedown
+        // NOTE: (slugbyte) C-f is half page down (C-d is goto definition), full pages on pageup / pagedown.
+        // C-b and C-u are unbound: ctrl-b is the bottom dock in zed, and half page up was unused.
         "pageup" => page_up,
         "pagedown" => page_down,
-        "C-b" | "C-u" => page_cursor_half_up,
         "C-f" => page_cursor_half_down,
         // NOTE: (slugbyte) C-d is goto definition (C-f / pagedown still page down)
         "C-d" => goto_definition,
