@@ -2945,3 +2945,10 @@ Keymaps:
 - Detect language on a new file on save
 
 - Panic fixes, lots of them
+
+## e 0.1.2 -- 26.12.05 22:50
+
+> migrate to ii spec 2 (release only)
+
+- ii.zon uses spec 2, ii no longer makes dev builds: use cargo build --bin e
+- version stamp no longer shows a -dirty mark, ii only builds clean trees
